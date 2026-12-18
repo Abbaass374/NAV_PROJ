@@ -330,4 +330,151 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get back => 'رجوع';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get signUpWithEmail => 'إنشاء حساب بالبريد الإلكتروني';
+
+  @override
+  String get haveAccountPrompt => 'لديك حساب بالفعل؟';
+
+  @override
+  String get signInLink => 'تسجيل الدخول';
+
+  @override
+  String get signUpTitle => 'أنشئ حسابك';
+
+  @override
+  String get signUpSubtitle =>
+      'استخدم بريدك الجامعي للاستفادة الكاملة من دليل الحرم.';
+
+  @override
+  String get nameLabel => 'الاسم الكامل';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get confirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get createAccountButton => 'إنشاء الحساب';
+
+  @override
+  String get signInTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get signInSubtitle => 'سجّل الدخول للمتابعة.';
+
+  @override
+  String get signInButton => 'تسجيل الدخول';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get resetPasswordTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get resetPasswordInstructions =>
+      'سنرسل إليك رابطًا عبر البريد الإلكتروني لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get sendResetLink => 'إرسال الرابط';
+
+  @override
+  String resetPasswordSent(String email) {
+    return 'إذا كان هناك حساب مسجّل بالبريد $email، فسيصلك رابط إعادة التعيين قريبًا.';
+  }
+
+  @override
+  String get noAccountPrompt => 'ليس لديك حساب؟';
+
+  @override
+  String get signUpLink => 'إنشاء حساب';
+
+  @override
+  String get errorRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get errorInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String errorPasswordTooShort(int count) {
+    return 'استخدم $count أحرف على الأقل';
+  }
+
+  @override
+  String get errorPasswordsDontMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get errorTooLong => 'النص طويل جدًا';
+
+  @override
+  String get authInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authEmailInUse =>
+      'يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.';
+
+  @override
+  String get authWeakPassword => 'كلمة المرور ضعيفة. جرّب كلمة أطول.';
+
+  @override
+  String get authUserDisabled => 'تم تعطيل هذا الحساب.';
+
+  @override
+  String get authNetwork =>
+      'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get authTooManyRequests =>
+      'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.';
+
+  @override
+  String get authGoogleNotConfigured =>
+      'تسجيل الدخول عبر Google غير مُعدّ لهذا الإصدار بعد.';
+
+  @override
+  String get authUnknown => 'حدث خطأ ما. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get saveFailed => 'تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get verifyEmailSentTo => 'أرسلنا رابط التحقق إلى';
+
+  @override
+  String get verifyEmailCheckInbox =>
+      'افتح الرابط في البريد ثم عُد إلى هنا. إذا لم تجده، فتحقق من مجلد الرسائل غير المرغوب فيها.';
+
+  @override
+  String get iVerifiedButton => 'لقد أكّدت بريدي';
+
+  @override
+  String get resendEmail => 'إعادة إرسال البريد';
+
+  @override
+  String resendEmailIn(int seconds) {
+    return 'إعادة الإرسال بعد $seconds ث';
+  }
+
+  @override
+  String get verificationEmailSent => 'تم إرسال بريد التحقق.';
+
+  @override
+  String get notVerifiedYet =>
+      'لم يتم التحقق بعد. افتح الرابط في البريد أولًا.';
+
+  @override
+  String get skipForNow => 'تخطَّ الآن';
 }

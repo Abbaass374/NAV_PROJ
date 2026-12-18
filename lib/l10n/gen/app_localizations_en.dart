@@ -324,4 +324,151 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get signUpWithEmail => 'Sign up with email';
+
+  @override
+  String get haveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get signInLink => 'Sign in';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpSubtitle =>
+      'Use your university email to get the most out of Campus Nav.';
+
+  @override
+  String get nameLabel => 'Full name';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get createAccountButton => 'Create account';
+
+  @override
+  String get signInTitle => 'Welcome back';
+
+  @override
+  String get signInSubtitle => 'Sign in to continue.';
+
+  @override
+  String get signInButton => 'Sign in';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get resetPasswordTitle => 'Reset your password';
+
+  @override
+  String get resetPasswordInstructions =>
+      'We’ll email you a link to choose a new password.';
+
+  @override
+  String get sendResetLink => 'Send link';
+
+  @override
+  String resetPasswordSent(String email) {
+    return 'If an account exists for $email, a reset link is on its way.';
+  }
+
+  @override
+  String get noAccountPrompt => 'Don’t have an account?';
+
+  @override
+  String get signUpLink => 'Sign up';
+
+  @override
+  String get errorRequired => 'This field is required';
+
+  @override
+  String get errorInvalidEmail => 'Enter a valid email address';
+
+  @override
+  String errorPasswordTooShort(int count) {
+    return 'Use at least $count characters';
+  }
+
+  @override
+  String get errorPasswordsDontMatch => 'Passwords don’t match';
+
+  @override
+  String get errorTooLong => 'This is too long';
+
+  @override
+  String get authInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get authEmailInUse =>
+      'An account with this email already exists. Try signing in.';
+
+  @override
+  String get authWeakPassword => 'That password is too weak. Try a longer one.';
+
+  @override
+  String get authUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get authNetwork =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get authTooManyRequests =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get authGoogleNotConfigured =>
+      'Google sign-in isn’t set up for this build yet.';
+
+  @override
+  String get authUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get saveFailed =>
+      'Couldn’t save. Check your connection and try again.';
+
+  @override
+  String get verifyEmailSentTo => 'We sent a verification link to';
+
+  @override
+  String get verifyEmailCheckInbox =>
+      'Open the link in the email, then come back here. If you can’t find it, check your spam folder.';
+
+  @override
+  String get iVerifiedButton => 'I’ve verified it';
+
+  @override
+  String get resendEmail => 'Resend email';
+
+  @override
+  String resendEmailIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get verificationEmailSent => 'Verification email sent.';
+
+  @override
+  String get notVerifiedYet =>
+      'Not verified yet. Open the link in the email first.';
+
+  @override
+  String get skipForNow => 'Skip for now';
 }

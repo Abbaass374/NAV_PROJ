@@ -14,6 +14,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.leading,
+    this.loading = false,
   });
 
   final String label;
@@ -22,6 +23,10 @@ class AppButton extends StatelessWidget {
 
   /// Optional brand mark pinned to the start edge (Google / Apple).
   final Widget? leading;
+
+  /// Shows a spinner in place of the label and ignores taps, while the
+  /// action it started is running.
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,8 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.dark => (AppColors.buttonDark, Colors.white, null),
       AppButtonVariant.white => (AppColors.surface, AppColors.navy, null),
     };
-    final enabled = onPressed != null;
+    // A loading button keeps its full colour; it just can't be tapped.
+    final enabled = onPressed != null || loading;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
       side: border == null ? BorderSide.none : BorderSide(color: border),
@@ -43,7 +49,8 @@ class AppButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      enabled: enabled,
+      enabled: enabled && !loading,
+      label: loading ? label : null,
       child: Opacity(
         opacity: enabled ? 1 : 0.5,
         child: Material(
@@ -51,7 +58,7 @@ class AppButton extends StatelessWidget {
           shape: shape,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: onPressed,
+            onTap: loading ? null : onPressed,
             child: SizedBox(
               height: 52,
               child: Stack(
@@ -62,17 +69,26 @@ class AppButton extends StatelessWidget {
                       start: 21,
                       child: ExcludeSemantics(child: leading!),
                     ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 52),
-                    child: Text(
-                      label,
-                      style: AppTypography.of(
-                        context,
-                      ).button.copyWith(color: foreground),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  if (loading)
+                    SizedBox.square(
+                      dimension: 22,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: foreground,
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 52),
+                      child: Text(
+                        label,
+                        style: AppTypography.of(
+                          context,
+                        ).button.copyWith(color: foreground),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
