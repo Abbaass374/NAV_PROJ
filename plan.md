@@ -1,7 +1,9 @@
 # Campus Nav: Implementation Plan (Flutter)
 
 > Graduation project: a navigation app for one university campus.
-> Status: **planning finished, not started.** The Flutter project has not been set up yet.
+> **Status (2026-12-18): this full-release plan is on hold.** The first-semester demo is built from a smaller plan:
+> design `docs/superpowers/specs/2026-12-18-demo-signin-maps-design.md`, build plan and progress `docs/superpowers/plans/2026-12-18-demo-signin-maps-plan.md`.
+> Differences that matter if this plan is picked up again: Firebase packages are pinned to the 4.x/6.x line (iOS build conflict with Google sign-in on Flutter 3.44), Google Maps lives on the `maps` branch until the Maps keys exist, and Cloud Functions, Sentry, App Check, universal links and Maestro aren't part of the demo.
 > Last updated: 2026-12-17
 >
 > **Change (2026-12-17):** moved from Expo / React Native + Clerk + Convex to **Flutter + Firebase + Riverpod**, and the work is now split into two phases:

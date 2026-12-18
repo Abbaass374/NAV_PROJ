@@ -14,8 +14,9 @@ Firebase project: `campus-nav-demo`. App IDs: Android `com.campusnav.campus_nav`
 | 4–14 App code | ✅ done, each with tests |
 | 15 Widget tests on fakes | ✅ done (covered while building 8–14) |
 | 16 Real phones | 🧑 waiting |
-| 17–19 Maps | 🧑 waiting for Blaze and keys |
-| 20 Final check, plan.md | after 16 and 19 |
+| 17 Billing and keys | 🧑 waiting for Blaze |
+| 18–19 Maps code | ✅ done on the `maps` branch (builds for the iOS simulator; not run with a real key). Merge into `main` once the keys are in place. |
+| 20 Final check | after 16 and 17; `plan.md` marked as on hold ✅ |
 
 **How to use this plan:** do the tasks in order. Each task ends with a check; don't start the next task until it passes. `flutter analyze` and `flutter test` must be clean at the end of every task from Task 4 on. Exact package versions are checked on pub.dev when each is added (`flutter pub add <name>` picks the newest compatible one).
 
