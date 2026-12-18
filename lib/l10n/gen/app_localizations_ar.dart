@@ -87,9 +87,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verified => 'موثّق';
 
   @override
-  String get useAnotherEmail => 'استخدام بريد آخر';
-
-  @override
   String get comingSoon => 'ستتوفر في إصدار لاحق';
 
   @override
@@ -462,11 +459,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resendEmail => 'إعادة إرسال البريد';
-
-  @override
-  String resendEmailIn(int seconds) {
-    return 'إعادة الإرسال بعد $seconds ث';
-  }
 
   @override
   String get verificationEmailSent => 'تم إرسال بريد التحقق.';

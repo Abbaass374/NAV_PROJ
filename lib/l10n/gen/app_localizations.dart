@@ -230,12 +230,6 @@ abstract class AppLocalizations {
   /// **'Verified'**
   String get verified;
 
-  /// No description provided for @useAnotherEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Use another email'**
-  String get useAnotherEmail;
-
   /// No description provided for @comingSoon.
   ///
   /// In en, this message translates to:
@@ -883,12 +877,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend email'**
   String get resendEmail;
-
-  /// No description provided for @resendEmailIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend in {seconds}s'**
-  String resendEmailIn(int seconds);
 
   /// No description provided for @verificationEmailSent.
   ///

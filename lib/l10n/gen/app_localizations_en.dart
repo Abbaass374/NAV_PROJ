@@ -86,9 +86,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verified => 'Verified';
 
   @override
-  String get useAnotherEmail => 'Use another email';
-
-  @override
   String get comingSoon => 'Coming in a later version';
 
   @override
@@ -456,11 +453,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resendEmail => 'Resend email';
-
-  @override
-  String resendEmailIn(int seconds) {
-    return 'Resend in ${seconds}s';
-  }
 
   @override
   String get verificationEmailSent => 'Verification email sent.';

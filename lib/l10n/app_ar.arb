@@ -25,7 +25,6 @@
   "verifyEmailTitle": "تحقق من بريدك الجامعي",
   "verifyEmailInstructions": "يساعدنا ذلك على تأكيد هويتك ومنحك ميزات إضافية.",
   "verified": "موثّق",
-  "useAnotherEmail": "استخدام بريد آخر",
   "comingSoon": "ستتوفر في إصدار لاحق",
 
   "tabHome": "الرئيسية",
@@ -145,7 +144,6 @@
   "verifyEmailCheckInbox": "افتح الرابط في البريد ثم عُد إلى هنا. إذا لم تجده، فتحقق من مجلد الرسائل غير المرغوب فيها.",
   "iVerifiedButton": "لقد أكّدت بريدي",
   "resendEmail": "إعادة إرسال البريد",
-  "resendEmailIn": "إعادة الإرسال بعد {seconds} ث",
   "verificationEmailSent": "تم إرسال بريد التحقق.",
   "notVerifiedYet": "لم يتم التحقق بعد. افتح الرابط في البريد أولًا.",
   "skipForNow": "تخطَّ الآن"

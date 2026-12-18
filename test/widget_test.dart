@@ -257,22 +257,131 @@ void main() {
     });
   });
 
-  // TODO(Task 15): rewrite on the fake auth and profile repositories. The
-  // onboarding answers now start empty, so this walk-through needs a
-  // signed-in fake user that picks a faculty and major.
-  testWidgets('welcome → role → academic → email → home tabs', skip: true, (
-    tester,
-  ) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    expect(find.text('What best describes you?'), findsOneWidget);
-    await tapText(tester, 'Student');
-    expect(find.text('Tell us about your studies'), findsOneWidget);
-    await tapText(tester, 'Continue');
-    expect(find.text('Verify your university email'), findsOneWidget);
-    await tapText(tester, 'Continue');
-    expect(find.byType(AppTabBar), findsOneWidget);
-    expect(find.text('Recent visits'), findsOneWidget);
+  group('onboarding', () {
+    const emailUser = AuthUser(
+      uid: 'email-uid',
+      email: 'mo@ejust.edu.eg',
+      displayName: 'Mo',
+      method: SignInMethod.password,
+    );
+    const googleUser = AuthUser(
+      uid: 'google-uid',
+      email: 'mo@gmail.com',
+      displayName: 'Mo',
+      emailVerified: true,
+      method: SignInMethod.google,
+    );
+
+    Future<void> pickStudies(WidgetTester tester) async {
+      await tapText(tester, 'Student');
+      expect(find.text('Tell us about your studies'), findsOneWidget);
+      await tapText(tester, 'Faculty');
+      await tapText(tester, 'Engineering');
+      await tapText(tester, 'Major');
+      await tapText(tester, 'Computer Science');
+      await tapText(tester, 'Continue');
+    }
+
+    testWidgets('email account: role → studies → email → skip → home', (
+      tester,
+    ) async {
+      final profiles = FakeProfileRepository();
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        auth: FakeAuthRepository(signedInAs: emailUser),
+        profileRepository: profiles,
+      );
+      expect(find.text('What best describes you?'), findsOneWidget);
+      await pickStudies(tester);
+      expect(find.text('We sent a verification link to'), findsOneWidget);
+      expect(find.text('mo@ejust.edu.eg'), findsOneWidget);
+      await tapText(tester, 'Skip for now');
+      expect(find.byType(AppTabBar), findsOneWidget);
+      expect(find.text('Recent visits'), findsOneWidget);
+
+      final saved = profiles.profileOf(emailUser.uid)!;
+      expect(saved.role, UserRole.student);
+      expect(saved.facultyCode, 'ENG');
+      expect(saved.majorCode, 'CS');
+      expect(saved.onboardingComplete, isTrue);
+    });
+
+    testWidgets('"I\'ve verified it" shows the verified state', (tester) async {
+      final auth = FakeAuthRepository(signedInAs: emailUser)
+        ..emailVerifiedOnReload = true;
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await pickStudies(tester);
+      await tapText(tester, 'I’ve verified it');
+      expect(find.text('✓ Verified'), findsOneWidget);
+      await tapText(tester, 'Continue');
+      expect(find.byType(AppTabBar), findsOneWidget);
+    });
+
+    testWidgets('not verified yet says so and stays', (tester) async {
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        auth: FakeAuthRepository(signedInAs: emailUser),
+      );
+      await pickStudies(tester);
+      await tapText(tester, 'I’ve verified it');
+      expect(
+        find.text('Not verified yet. Open the link in the email first.'),
+        findsOneWidget,
+      );
+      expect(find.text('We sent a verification link to'), findsOneWidget);
+    });
+
+    testWidgets('Google accounts skip the email step', (tester) async {
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        auth: FakeAuthRepository(signedInAs: googleUser),
+      );
+      await pickStudies(tester);
+      expect(find.byType(AppTabBar), findsOneWidget);
+    });
+
+    testWidgets('visitors finish on the role step', (tester) async {
+      final profiles = FakeProfileRepository();
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        auth: FakeAuthRepository(signedInAs: emailUser),
+        profileRepository: profiles,
+      );
+      await tapText(tester, 'Visitor');
+      expect(find.byType(AppTabBar), findsOneWidget);
+      expect(profiles.profileOf(emailUser.uid)!.onboardingComplete, isTrue);
+    });
+
+    testWidgets('back on the first step signs out', (tester) async {
+      final auth = FakeAuthRepository(signedInAs: emailUser);
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tester.tap(find.byType(PlainBackButton));
+      await tester.pumpAndSettle();
+      expect(auth.calls, ['signOut']);
+      expect(find.text('Continue with Google'), findsOneWidget);
+    });
+
+    testWidgets('reopening the app resumes at the unfinished step', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        signedInAs: emailUser,
+        profiles: {
+          emailUser.uid: const UserProfile(
+            name: 'Mo',
+            email: 'mo@ejust.edu.eg',
+            role: UserRole.staff,
+          ),
+        },
+      );
+      expect(find.text('Tell us about your studies'), findsOneWidget);
+    });
   });
 
   testWidgets('an onboarded user opens straight onto Home', (tester) async {

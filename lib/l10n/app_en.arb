@@ -28,7 +28,6 @@
   "verifyEmailTitle": "Verify your university email",
   "verifyEmailInstructions": "This helps us confirm your identity and give you access to more features.",
   "verified": "Verified",
-  "useAnotherEmail": "Use another email",
   "comingSoon": "Coming in a later version",
 
   "tabHome": "Home",
@@ -171,8 +170,6 @@
   "verifyEmailCheckInbox": "Open the link in the email, then come back here. If you can’t find it, check your spam folder.",
   "iVerifiedButton": "I’ve verified it",
   "resendEmail": "Resend email",
-  "resendEmailIn": "Resend in {seconds}s",
-  "@resendEmailIn": {"placeholders": {"seconds": {"type": "int"}}},
   "verificationEmailSent": "Verification email sent.",
   "notVerifiedYet": "Not verified yet. Open the link in the email first.",
   "skipForNow": "Skip for now"
