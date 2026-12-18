@@ -2,6 +2,7 @@ import 'package:campus_nav/app/app.dart';
 import 'package:campus_nav/app/locale_provider.dart';
 import 'package:campus_nav/core/theme/app_typography.dart';
 import 'package:campus_nav/core/widgets/navigation_widgets.dart';
+import 'package:campus_nav/features/auth/auth_failure.dart';
 import 'package:campus_nav/features/auth/auth_repository.dart';
 import 'package:campus_nav/features/auth/auth_user.dart';
 import 'package:campus_nav/features/campus/campus_models.dart';
@@ -35,6 +36,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   String? savedLocale,
   AuthUser? signedInAs,
+  FakeAuthRepository? auth,
   Map<String, UserProfile> profiles = const {},
 }) async {
   // Phone-sized surface, like the 390 × 844 Figma frames.
@@ -51,7 +53,7 @@ Future<void> pumpApp(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         authRepositoryProvider.overrideWithValue(
-          FakeAuthRepository(signedInAs: signedInAs),
+          auth ?? FakeAuthRepository(signedInAs: signedInAs),
         ),
         profileRepositoryProvider.overrideWithValue(
           FakeProfileRepository(profiles),
@@ -99,6 +101,44 @@ void main() {
     final button = find.text('المتابعة باستخدام Google');
     expect(button, findsOneWidget);
     expect(Directionality.of(tester.element(button)), TextDirection.rtl);
+  });
+
+  group('welcome', () {
+    testWidgets('Google sign-in goes to the first onboarding step', (
+      tester,
+    ) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Continue with Google');
+      expect(auth.calls, ['google']);
+      expect(find.text('What best describes you?'), findsOneWidget);
+    });
+
+    testWidgets('closing the Google sheet stays on welcome', (tester) async {
+      final auth = FakeAuthRepository()..googleAccount = null;
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Continue with Google');
+      expect(find.text('Continue with Google'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('a Google setup problem is explained', (tester) async {
+      final auth = FakeAuthRepository()
+        ..failWith = AuthFailure.googleNotConfigured;
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Continue with Google');
+      expect(
+        find.text('Google sign-in isn’t set up for this build yet.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('there is no Apple button in the demo', (tester) async {
+      await pumpApp(tester, savedLocale: 'en');
+      expect(find.text('Continue with Apple'), findsNothing);
+      expect(find.text('Sign up with email'), findsOneWidget);
+      expect(find.text('Sign in'), findsOneWidget);
+    });
   });
 
   // TODO(Task 15): rewrite on the fake auth and profile repositories. The
