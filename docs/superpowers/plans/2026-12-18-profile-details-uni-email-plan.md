@@ -8,17 +8,17 @@ Rules for every task: `flutter analyze` clean, `flutter test` green, one commit 
 
 | # | Task | Needs | Status |
 |---|---|---|---|
-| 1 | Profile fields + security rules | — | |
-| 2 | Phone and birth-date checks | — | |
-| 3 | New onboarding order (redirect) | — | |
-| 4 | "Complete your profile" screen | — | |
-| 5 | University email screen (app side) | — | |
-| 6 | Verified badge on the profile tab | — | |
-| 7 | Server functions + tests (`functions/`) | — | |
-| 8 | Docs: README, how to deploy | — | |
-| 9 | Deploy rules | team OK | |
-| 10 | Deploy functions, set secrets | Blaze + Gmail app password + team OK | |
-| 11 | Try it end to end on a phone | 10 | |
+| 1 | Profile fields + security rules | — | Done. Rules compile (dry run); emulator tests written, need Java |
+| 2 | Phone and birth-date checks | — | Done |
+| 3 | New onboarding order (redirect) | — | Done |
+| 4 | "Complete your profile" screen | — | Done |
+| 5 | University email screen (app side) | — | Done |
+| 6 | Verified badge on the profile tab | — | Done |
+| 7 | Server functions + tests (`functions/`) | — | Done (19 tests) |
+| 8 | Docs: README, how to deploy | — | Done |
+| 9 | Deploy rules | team OK | Waiting for OK |
+| 10 | Deploy functions, set secrets | Blaze + Gmail app password + team OK | Waiting on Blaze |
+| 11 | Try it end to end on a phone | 10 | Waiting on 10 |
 
 ## 1 · Profile fields + security rules
 
