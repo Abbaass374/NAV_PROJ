@@ -16,7 +16,7 @@ Rules for every task: `flutter analyze` clean, `flutter test` green, one commit 
 | 6 | Verified badge on the profile tab | — | Done |
 | 7 | Server functions + tests (`functions/`) | — | Done (19 tests) |
 | 8 | Docs: README, how to deploy | — | Done |
-| 9 | Deploy rules | team OK | Waiting for OK |
+| 9 | Deploy rules | team OK | Done 2026-12-18; checked live (10 allowed/refused cases) |
 | 10 | Deploy functions, set secrets | Blaze + Gmail app password + team OK | Waiting on Blaze |
 | 11 | Try it end to end on a phone | 10 | Waiting on 10 |
 
