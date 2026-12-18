@@ -40,7 +40,7 @@ class _ScanScreenState extends State<ScanScreen>
   void _simulateScan() {
     HapticFeedback.mediumImpact();
     final building = widget.buildingCode ?? 'LIB';
-    final entrance = widget.entranceCode ?? 'LIB-N';
+    final entrance = widget.entranceCode ?? 'LIB-M';
     context.pushReplacement('/b/$building/e/$entrance');
   }
 

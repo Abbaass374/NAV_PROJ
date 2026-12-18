@@ -14,7 +14,7 @@ final placeProvider = Provider.family<Place?, String>((ref, code) {
 });
 
 /// Searches English and Arabic names together, so "المكتبة" and "library"
-/// both find the Main Library.
+/// both find the Library.
 List<Place> searchPlaces(List<Place> places, String query) {
   final q = normalizeForSearch(query);
   if (q.isEmpty) return places;
@@ -47,13 +47,13 @@ class VisitsController extends Notifier<List<Visit>> {
         placeCode: 'LIB',
         visitedAt: at(0, 9, 41),
         verified: true,
-        entranceCode: 'LIB-N',
+        entranceCode: 'LIB-M',
       ),
-      Visit(id: 'v2', placeCode: 'SSV', visitedAt: at(1, 11, 23)),
-      Visit(id: 'v3', placeCode: 'SCI', visitedAt: at(7, 14, 14)),
+      Visit(id: 'v2', placeCode: 'ADMIN', visitedAt: at(1, 11, 23)),
+      Visit(id: 'v3', placeCode: 'RED', visitedAt: at(7, 14, 14)),
       Visit(id: 'v4', placeCode: 'LIB', visitedAt: at(10, 10, 20)),
-      Visit(id: 'v5', placeCode: 'CAF', visitedAt: at(12, 12, 40)),
-      Visit(id: 'v6', placeCode: 'CHEM', visitedAt: at(14, 15, 0)),
+      Visit(id: 'v5', placeCode: 'B7', visitedAt: at(12, 12, 40)),
+      Visit(id: 'v6', placeCode: 'GREEN', visitedAt: at(14, 15, 0)),
     ];
   }
 

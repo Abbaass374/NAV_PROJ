@@ -28,7 +28,10 @@ void main() {
     test('matches English and Arabic names', () {
       expect(codes('library'), contains('LIB'));
       expect(codes('المكتبة'), contains('LIB'));
-      expect(codes('مختبر'), containsAll(['CHEM', 'CSLAB']));
+      expect(codes('red hall'), ['RED']);
+      expect(codes('القاعة الحمراء'), ['RED']);
+      expect(codes('hall'), containsAll(['RED', 'GREEN', 'YELLOW']));
+      expect(codes('b10'), ['B10']);
     });
 
     test('empty query returns everything', () {

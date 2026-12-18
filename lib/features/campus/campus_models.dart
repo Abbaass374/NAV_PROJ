@@ -79,6 +79,8 @@ class Place {
     required this.typeLabel,
     required this.minutes,
     required this.distanceKm,
+    required this.lat,
+    required this.lng,
     required this.mapPosition,
     required this.description,
     this.buildingCode,
@@ -100,7 +102,12 @@ class Place {
   final int minutes;
   final double distanceKm;
 
+  /// Real position (WGS84), as dropped on Google Maps.
+  final double lat;
+  final double lng;
+
   /// Position on the campus artwork, as fractions of its width and height.
+  /// Used by the drawn map until the Google Map replaces it.
   final Offset mapPosition;
 
   final LocalizedText description;

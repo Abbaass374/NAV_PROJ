@@ -390,13 +390,23 @@ void main() {
     expect(find.text('Recent visits'), findsOneWidget);
   });
 
-  testWidgets('Arabic search finds the Main Library', (tester) async {
+  testWidgets('Home shows only the categories that have places', (
+    tester,
+  ) async {
+    await pumpSignedIn(tester, savedLocale: 'en');
+    expect(find.text('Academic'), findsOneWidget);
+    expect(find.text('Library'), findsWidgets);
+    expect(find.text('Labs'), findsNothing);
+    expect(find.text('Food'), findsNothing);
+  });
+
+  testWidgets('Arabic search finds the Library', (tester) async {
     await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'Search');
     await tester.enterText(find.byType(TextField), 'مكتبه');
     await tester.pumpAndSettle();
-    expect(find.text('Main Library'), findsWidgets);
-    expect(find.text('Science Building'), findsNothing);
+    expect(find.text('Library'), findsWidgets);
+    expect(find.text('Red Hall'), findsNothing);
   });
 
   testWidgets('place → navigate → arrive → scan records a verified visit', (
@@ -404,7 +414,7 @@ void main() {
   ) async {
     await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'Search');
-    await tapText(tester, 'Cafeteria');
+    await tapText(tester, 'Red Hall');
     expect(find.text('Choose an entrance'), findsOneWidget);
     await tapText(tester, 'Navigate');
     await tester.pump(const Duration(seconds: 4));
@@ -427,10 +437,13 @@ void main() {
   ) async {
     await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'History');
-    expect(find.text('Student Services'), findsOneWidget);
-    await tester.drag(find.text('Student Services'), const Offset(-500, 0));
+    expect(find.text('Administrative Building'), findsOneWidget);
+    await tester.drag(
+      find.text('Administrative Building'),
+      const Offset(-500, 0),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Student Services'), findsNothing);
+    expect(find.text('Administrative Building'), findsNothing);
     expect(find.text('Visit removed'), findsOneWidget);
 
     await tapText(tester, 'Clear all');

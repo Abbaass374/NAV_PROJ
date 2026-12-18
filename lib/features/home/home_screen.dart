@@ -58,6 +58,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (recentCodes.length < 3 && recentCodes.add(v.placeCode)) v,
     ];
 
+    // Only categories that have places get a chip.
     final chips = [
       ChipOption(
         PlaceCategory.academic,
@@ -84,7 +85,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         l10n.categoryLibrary,
         icon: Icons.local_library_outlined,
       ),
-    ];
+    ].where((c) => places.any((p) => p.category == c.value)).toList();
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
