@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/app_icon.dart';
 import '../core/widgets/navigation_widgets.dart';
+import '../features/auth/auth_repository.dart';
 import '../features/auth/welcome_screen.dart';
 import '../features/building/building_screen.dart';
 import '../features/history/history_screen.dart';
@@ -11,18 +12,43 @@ import '../features/home/home_screen.dart';
 import '../features/navigation/navigate_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/place/place_screen.dart';
+import '../features/profile/profile_providers.dart';
 import '../features/qr/qr_entry_screen.dart';
 import '../features/qr/scan_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'auth_redirect.dart';
+import 'splash_screen.dart';
 
-/// App routes. The auth/onboarding `redirect` is added once Firebase Auth is
-/// wired in (signed out → /welcome, not onboarded → /onboarding/role).
+/// App routes. A redirect keeps people on the right side of sign-in:
+/// signed out → /welcome, not onboarded → the next onboarding step,
+/// still loading → /splash (see auth_redirect.dart).
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
-    initialLocation: '/welcome',
+  // Re-run the redirect whenever the account or its profile changes.
+  final refresh = ValueNotifier<int>(0);
+  ref.onDispose(refresh.dispose);
+  ref.listen(authStateProvider, (_, _) => refresh.value++);
+  ref.listen(profileDocProvider, (_, _) => refresh.value++);
+
+  final router = GoRouter(
+    initialLocation: '/splash',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final auth = ref.read(authStateProvider);
+      final user = auth.value;
+      final profile = ref.read(profileDocProvider);
+      return authRedirect(
+        // An auth error counts as signed out rather than loading forever.
+        loading: !auth.hasValue && !auth.hasError,
+        user: user,
+        // While the profile reloads (another account), don't use the old one.
+        profile: user == null || profile.isLoading ? null : profile.value,
+        location: state.matchedLocation,
+      );
+    },
     routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       // 01–04: sign-in and onboarding
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/onboarding/role', builder: (_, _) => const RoleScreen()),
@@ -105,6 +131,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });
 
 class _TabShell extends StatelessWidget {

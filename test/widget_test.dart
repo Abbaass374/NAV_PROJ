@@ -2,12 +2,41 @@ import 'package:campus_nav/app/app.dart';
 import 'package:campus_nav/app/locale_provider.dart';
 import 'package:campus_nav/core/theme/app_typography.dart';
 import 'package:campus_nav/core/widgets/navigation_widgets.dart';
+import 'package:campus_nav/features/auth/auth_repository.dart';
+import 'package:campus_nav/features/auth/auth_user.dart';
+import 'package:campus_nav/features/campus/campus_models.dart';
+import 'package:campus_nav/features/profile/profile_repository.dart';
+import 'package:campus_nav/features/profile/user_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> pumpApp(WidgetTester tester, {String? savedLocale}) async {
+import 'fakes/fake_auth_repository.dart';
+import 'fakes/fake_profile_repository.dart';
+
+/// A Google account that has finished onboarding as a visitor.
+const visitorUser = AuthUser(
+  uid: 'visitor-uid',
+  email: 'visitor@gmail.com',
+  displayName: 'Vee Visitor',
+  emailVerified: true,
+  method: SignInMethod.google,
+);
+const visitorProfile = UserProfile(
+  name: 'Vee Visitor',
+  email: 'visitor@gmail.com',
+  method: SignInMethod.google,
+  role: UserRole.visitor,
+  onboardingComplete: true,
+);
+
+Future<void> pumpApp(
+  WidgetTester tester, {
+  String? savedLocale,
+  AuthUser? signedInAs,
+  Map<String, UserProfile> profiles = const {},
+}) async {
   // Phone-sized surface, like the 390 × 844 Figma frames.
   tester.view.physicalSize = const Size(390, 844) * 3;
   tester.view.devicePixelRatio = 3;
@@ -19,12 +48,29 @@ Future<void> pumpApp(WidgetTester tester, {String? savedLocale}) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authRepositoryProvider.overrideWithValue(
+          FakeAuthRepository(signedInAs: signedInAs),
+        ),
+        profileRepositoryProvider.overrideWithValue(
+          FakeProfileRepository(profiles),
+        ),
+      ],
       child: const CampusNavApp(),
     ),
   );
   await tester.pumpAndSettle();
 }
+
+/// Opens the app as an onboarded visitor (lands on Home).
+Future<void> pumpSignedIn(WidgetTester tester, {String? savedLocale}) =>
+    pumpApp(
+      tester,
+      savedLocale: savedLocale,
+      signedInAs: visitorUser,
+      profiles: {visitorUser.uid: visitorProfile},
+    );
 
 Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).first);
@@ -73,17 +119,14 @@ void main() {
     expect(find.text('Recent visits'), findsOneWidget);
   });
 
-  testWidgets('visitors skip the academic and email steps', (tester) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    await tapText(tester, 'Visitor');
+  testWidgets('an onboarded user opens straight onto Home', (tester) async {
+    await pumpSignedIn(tester, savedLocale: 'en');
     expect(find.byType(AppTabBar), findsOneWidget);
+    expect(find.text('Recent visits'), findsOneWidget);
   });
 
   testWidgets('Arabic search finds the Main Library', (tester) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    await tapText(tester, 'Visitor');
+    await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'Search');
     await tester.enterText(find.byType(TextField), 'مكتبه');
     await tester.pumpAndSettle();
@@ -94,9 +137,7 @@ void main() {
   testWidgets('place → navigate → arrive → scan records a verified visit', (
     tester,
   ) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    await tapText(tester, 'Visitor');
+    await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'Search');
     await tapText(tester, 'Cafeteria');
     expect(find.text('Choose an entrance'), findsOneWidget);
@@ -119,9 +160,7 @@ void main() {
   testWidgets('history: swipe deletes a visit, clear all empties it', (
     tester,
   ) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    await tapText(tester, 'Visitor');
+    await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'History');
     expect(find.text('Student Services'), findsOneWidget);
     await tester.drag(find.text('Student Services'), const Offset(-500, 0));
@@ -137,9 +176,7 @@ void main() {
   testWidgets('switching language in Profile flips the app to Arabic', (
     tester,
   ) async {
-    await pumpApp(tester, savedLocale: 'en');
-    await tapText(tester, 'Continue with Google');
-    await tapText(tester, 'Visitor');
+    await pumpSignedIn(tester, savedLocale: 'en');
     await tapText(tester, 'Profile');
     await tapText(tester, 'Language');
     await tapText(tester, 'العربية');
