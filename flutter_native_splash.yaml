@@ -1,0 +1,14 @@
+# Native launch screen, shown while Flutter starts. The in-app SplashScreen
+# (lib/app/splash_screen.dart) looks the same, so the hand-over is invisible.
+# Regenerate after changing: dart run flutter_native_splash:create
+# Logo PNGs come from: flutter test tool/render_splash_logo.dart
+flutter_native_splash:
+  color: "#F7F8FA" # AppColors.background
+  image: assets/splash/logo.png
+  android_12:
+    color: "#F7F8FA"
+    image: assets/splash/logo_android12.png
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
