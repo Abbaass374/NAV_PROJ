@@ -3,6 +3,20 @@
 Design: `docs/superpowers/specs/2026-12-18-demo-signin-maps-design.md` (approved 2026-12-18).
 Firebase project: `campus-nav-demo`. App IDs: Android `com.campusnav.campus_nav`, iOS `com.campusnav.campusNav`.
 
+## Progress (updated 2026-12-18)
+
+| Task | Status |
+|---|---|
+| 0 Git | ✅ done |
+| 1 Firebase connected | ✅ done (apps registered, config files, iOS URL scheme, iOS 15). **Firebase packages pinned to the 4.x / 6.x line** (`firebase_core` 4.15, `firebase_auth` 6.7, `cloud_firestore` 6.10): the 5.x / 7.x line ships Firebase iOS SDK 13, which can't be built next to `google_sign_in_ios` 6.3 on Flutter 3.44 (they need different `gtm-session-fetcher` majors). `google_sign_in_ios` 6.4 fixes that but needs Flutter 3.47+. |
+| 2 Android toolchain | 🧑 waiting: Android Studio not installed on this Mac |
+| 3 Firestore rules | ✍️ rules and tests written; tests not run (need Java); **not deployed** (waiting for the team's OK) |
+| 4–14 App code | ✅ done, each with tests |
+| 15 Widget tests on fakes | ✅ done (covered while building 8–14) |
+| 16 Real phones | 🧑 waiting |
+| 17–19 Maps | 🧑 waiting for Blaze and keys |
+| 20 Final check, plan.md | after 16 and 19 |
+
 **How to use this plan:** do the tasks in order. Each task ends with a check; don't start the next task until it passes. `flutter analyze` and `flutter test` must be clean at the end of every task from Task 4 on. Exact package versions are checked on pub.dev when each is added (`flutter pub add <name>` picks the newest compatible one).
 
 **Who does what:** 🧑 = only the team can do it (accounts, card, devices). Everything else can be done from this Mac.
