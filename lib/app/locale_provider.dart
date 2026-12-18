@@ -8,7 +8,8 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 );
 
 /// The app's chosen locale. `null` means "follow the device".
-/// Phase 1 will also save it to users/{uid}.locale in Firestore.
+/// Kept on the phone so screens before sign-in use it too; Settings also
+/// saves it to the profile (users/{uid}.locale).
 final localeProvider = NotifierProvider<LocaleController, Locale?>(
   LocaleController.new,
 );

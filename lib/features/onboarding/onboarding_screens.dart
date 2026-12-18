@@ -13,7 +13,7 @@ import '../../core/widgets/navigation_widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../campus/campus_data.dart';
 import '../campus/campus_models.dart';
-import '../campus/campus_providers.dart';
+import '../profile/profile_providers.dart';
 
 /// Shared frame for the onboarding steps: back chevron, large title,
 /// optional instructions, content and a button pinned to the bottom.

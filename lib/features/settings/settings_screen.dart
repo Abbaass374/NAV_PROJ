@@ -10,7 +10,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/list_items.dart';
 import '../../core/widgets/navigation_widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
-import '../campus/campus_providers.dart';
+import '../profile/profile_providers.dart';
 
 /// 12 · Settings & Profile
 class SettingsScreen extends ConsumerWidget {
@@ -36,6 +36,8 @@ class SettingsScreen extends ConsumerWidget {
       );
       if (code != null) {
         await ref.read(localeProvider.notifier).setLocale(Locale(code));
+        // Also saved with the profile, so it follows the account.
+        await ref.read(profileProvider.notifier).setLocale(code);
       }
     }
 

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/arabic_normalize.dart';
@@ -86,73 +85,4 @@ class VisitsController extends Notifier<List<Visit>> {
   }
 
   void clear() => state = const [];
-}
-
-@immutable
-class UserProfile {
-  const UserProfile({
-    required this.name,
-    required this.email,
-    this.role,
-    this.facultyCode,
-    this.majorCode,
-    this.studyYear,
-  });
-
-  final String name;
-  final String email;
-  final UserRole? role;
-  final String? facultyCode;
-  final String? majorCode;
-  final int? studyYear;
-
-  String get initials => name
-      .split(' ')
-      .where((p) => p.isNotEmpty)
-      .take(2)
-      .map((p) => p[0].toUpperCase())
-      .join();
-
-  UserProfile copyWith({
-    UserRole? role,
-    String? facultyCode,
-    String? majorCode,
-    bool clearMajor = false,
-    int? studyYear,
-  }) => UserProfile(
-    name: name,
-    email: email,
-    role: role ?? this.role,
-    facultyCode: facultyCode ?? this.facultyCode,
-    majorCode: clearMajor ? null : (majorCode ?? this.majorCode),
-    studyYear: studyYear ?? this.studyYear,
-  );
-}
-
-/// The user's profile and onboarding answers. Demo values until Firebase
-/// Auth provides the real name and email.
-final profileProvider = NotifierProvider<ProfileController, UserProfile>(
-  ProfileController.new,
-);
-
-class ProfileController extends Notifier<UserProfile> {
-  @override
-  UserProfile build() => const UserProfile(
-    name: 'Alex Smith',
-    email: 'alex.smith@university.edu',
-    facultyCode: 'ENG',
-    majorCode: 'CS',
-    studyYear: 3,
-  );
-
-  void setRole(UserRole role) => state = state.copyWith(role: role);
-
-  void setFaculty(String code) {
-    if (code == state.facultyCode) return;
-    state = state.copyWith(facultyCode: code, clearMajor: true);
-  }
-
-  void setMajor(String code) => state = state.copyWith(majorCode: code);
-
-  void setStudyYear(int year) => state = state.copyWith(studyYear: year);
 }
