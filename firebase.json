@@ -1,0 +1,39 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "campus-nav-demo",
+          "appId": "1:472946846462:android:3d20e51a9717d3f5d793af",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "campus-nav-demo",
+          "appId": "1:472946846462:ios:c132c19ec4c2c64cd793af",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "campus-nav-demo",
+          "configurations": {
+            "android": "1:472946846462:android:3d20e51a9717d3f5d793af",
+            "ios": "1:472946846462:ios:c132c19ec4c2c64cd793af"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8080
+    },
+    "singleProjectMode": true
+  }
+}

@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Campus Nav demo. The database runs in production mode: everything is denied
+// unless a rule below allows it. Tests: tools/rules-test.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function optionalString(d, key) {
+      return !(key in d) || d[key] == null || d[key] is string;
+    }
+
+    // Shape of users/{uid}. Missing optional fields read as null in the app.
+    function validProfile(d) {
+      return d.keys().hasOnly(['name', 'email', 'provider', 'role',
+                               'facultyCode', 'majorCode', 'studyYear',
+                               'locale', 'onboardingComplete', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'provider', 'locale',
+                            'onboardingComplete', 'createdAt'])
+        && d.name is string && d.name.size() <= 100
+        && d.email == request.auth.token.email
+        && d.provider in ['google', 'password']
+        && d.locale in ['en', 'ar']
+        && d.onboardingComplete is bool
+        && (!('role' in d) || d.role == null
+            || d.role in ['student', 'staff', 'visitor'])
+        && optionalString(d, 'facultyCode')
+        && optionalString(d, 'majorCode')
+        && (!('studyYear' in d) || d.studyYear == null
+            || (d.studyYear is int && d.studyYear >= 1 && d.studyYear <= 7));
+    }
+
+    // Finishing onboarding needs a role, plus a faculty and a major for
+    // students and staff.
+    function onboardingValid(d) {
+      return d.onboardingComplete == false
+        || d.get('role', null) == 'visitor'
+        || (d.get('role', null) in ['student', 'staff']
+            && d.get('facultyCode', null) is string
+            && d.get('majorCode', null) is string);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.onboardingComplete == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isOwner(uid)
+        && validProfile(request.resource.data)
+        && onboardingValid(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.provider == resource.data.provider
+        // The role is fixed once onboarding is finished.
+        && (resource.data.onboardingComplete == false
+            || request.resource.data.get('role', null)
+                 == resource.data.get('role', null));
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
