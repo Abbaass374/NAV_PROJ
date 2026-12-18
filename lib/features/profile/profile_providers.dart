@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale, PlatformDispatcher;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,11 +9,11 @@ import '../campus/campus_models.dart';
 import 'profile_repository.dart';
 import 'user_profile.dart';
 
-/// The app language to save with a new profile: the one picked in the app,
-/// else the phone's if it's Arabic, else English.
-String currentLanguage(Ref ref) {
-  final chosen = ref.read(localeProvider)?.languageCode;
-  final code = chosen ?? PlatformDispatcher.instance.locale.languageCode;
+/// The app language to save with a new profile: [chosen] (picked in the
+/// app), else the phone's if it's Arabic, else English.
+String profileLanguage(Locale? chosen) {
+  final code =
+      chosen?.languageCode ?? PlatformDispatcher.instance.locale.languageCode;
   return code == 'ar' ? 'ar' : 'en';
 }
 
@@ -31,7 +33,10 @@ final profileDocProvider = StreamProvider<UserProfile?>((ref) {
       final user = ref.read(authStateProvider).value;
       if (user != null && user.uid == uid) {
         try {
-          await repository.createIfMissing(user, locale: currentLanguage(ref));
+          await repository.createIfMissing(
+            user,
+            locale: profileLanguage(ref.read(localeProvider)),
+          );
         } on Object catch (e) {
           // The next snapshot (or the next launch) tries again.
           debugPrint('Creating the profile failed: $e');

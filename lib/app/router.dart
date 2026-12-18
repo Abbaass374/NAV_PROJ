@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../core/widgets/app_icon.dart';
 import '../core/widgets/navigation_widgets.dart';
 import '../features/auth/auth_repository.dart';
+import '../features/auth/sign_in_screen.dart';
+import '../features/auth/sign_up_screen.dart';
 import '../features/auth/welcome_screen.dart';
 import '../features/building/building_screen.dart';
 import '../features/history/history_screen.dart';
@@ -51,6 +53,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       // 01–04: sign-in and onboarding
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+      GoRoute(path: '/sign-up', builder: (_, _) => const SignUpScreen()),
+      GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
       GoRoute(path: '/onboarding/role', builder: (_, _) => const RoleScreen()),
       GoRoute(
         path: '/onboarding/academic',

@@ -1,6 +1,7 @@
 import 'package:campus_nav/app/app.dart';
 import 'package:campus_nav/app/locale_provider.dart';
 import 'package:campus_nav/core/theme/app_typography.dart';
+import 'package:campus_nav/core/widgets/app_button.dart';
 import 'package:campus_nav/core/widgets/navigation_widgets.dart';
 import 'package:campus_nav/features/auth/auth_failure.dart';
 import 'package:campus_nav/features/auth/auth_repository.dart';
@@ -38,6 +39,7 @@ Future<void> pumpApp(
   AuthUser? signedInAs,
   FakeAuthRepository? auth,
   Map<String, UserProfile> profiles = const {},
+  FakeProfileRepository? profileRepository,
 }) async {
   // Phone-sized surface, like the 390 × 844 Figma frames.
   tester.view.physicalSize = const Size(390, 844) * 3;
@@ -56,7 +58,7 @@ Future<void> pumpApp(
           auth ?? FakeAuthRepository(signedInAs: signedInAs),
         ),
         profileRepositoryProvider.overrideWithValue(
-          FakeProfileRepository(profiles),
+          profileRepository ?? FakeProfileRepository(profiles),
         ),
       ],
       child: const CampusNavApp(),
@@ -138,6 +140,120 @@ void main() {
       expect(find.text('Continue with Apple'), findsNothing);
       expect(find.text('Sign up with email'), findsOneWidget);
       expect(find.text('Sign in'), findsOneWidget);
+    });
+  });
+
+  group('sign up and sign in', () {
+    Future<void> fill(WidgetTester tester, List<String> values) async {
+      for (var i = 0; i < values.length; i++) {
+        await tester.enterText(find.byType(TextField).at(i), values[i]);
+      }
+      await tester.pump();
+    }
+
+    testWidgets('sign-up checks the fields before calling Firebase', (
+      tester,
+    ) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Sign up with email');
+      await fill(tester, ['Mo', 'not-an-email', '123', '1234']);
+      await tapText(tester, 'Create account');
+      expect(find.text('Enter a valid email address'), findsOneWidget);
+      expect(find.text('Use at least 8 characters'), findsOneWidget);
+      expect(find.text('Passwords don’t match'), findsOneWidget);
+      expect(auth.calls, isEmpty);
+    });
+
+    testWidgets('sign-up creates the account and saves the typed name', (
+      tester,
+    ) async {
+      final auth = FakeAuthRepository();
+      final profiles = FakeProfileRepository();
+      await pumpApp(
+        tester,
+        savedLocale: 'en',
+        auth: auth,
+        profileRepository: profiles,
+      );
+      await tapText(tester, 'Sign up with email');
+      await fill(tester, [
+        'Mohamed Ahmed',
+        'mo@ejust.edu.eg',
+        'secret123',
+        'secret123',
+      ]);
+      await tapText(tester, 'Create account');
+      expect(auth.calls, ['signUp:mo@ejust.edu.eg']);
+      expect(find.text('What best describes you?'), findsOneWidget);
+      expect(profiles.profileOf('uid-mo@ejust.edu.eg')!.name, 'Mohamed Ahmed');
+    });
+
+    testWidgets('an email that is already used is shown on the email field', (
+      tester,
+    ) async {
+      final auth = FakeAuthRepository()..failWith = AuthFailure.emailInUse;
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Sign up with email');
+      await fill(tester, ['Mo', 'mo@ejust.edu.eg', 'secret123', 'secret123']);
+      await tapText(tester, 'Create account');
+      expect(
+        find.text('An account with this email already exists. Try signing in.'),
+        findsOneWidget,
+      );
+      expect(find.text('Create your account'), findsOneWidget);
+    });
+
+    testWidgets('wrong password on sign-in', (tester) async {
+      final auth = FakeAuthRepository()
+        ..failWith = AuthFailure.invalidCredentials;
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Sign in');
+      await fill(tester, ['mo@ejust.edu.eg', 'wrong']);
+      await tester.tap(find.widgetWithText(AppButton, 'Sign in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Wrong email or password.'), findsOneWidget);
+    });
+
+    testWidgets('sign-in with the right password goes on', (tester) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Sign in');
+      await fill(tester, ['mo@ejust.edu.eg', 'secret123']);
+      await tester.tap(find.widgetWithText(AppButton, 'Sign in'));
+      await tester.pumpAndSettle();
+      expect(auth.calls, ['signIn:mo@ejust.edu.eg']);
+      expect(find.text('What best describes you?'), findsOneWidget);
+    });
+
+    testWidgets('forgot password sends the reset email', (tester) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, savedLocale: 'en', auth: auth);
+      await tapText(tester, 'Sign in');
+      await fill(tester, ['mo@ejust.edu.eg']);
+      await tapText(tester, 'Forgot password?');
+      await tapText(tester, 'Send link');
+      expect(auth.calls, ['reset:mo@ejust.edu.eg']);
+      expect(
+        find.text(
+          'If an account exists for mo@ejust.edu.eg, a reset link is on its way.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Arabic sign-in is right-to-left, the email stays LTR', (
+      tester,
+    ) async {
+      await pumpApp(tester, savedLocale: 'ar');
+      await tapText(tester, 'تسجيل الدخول');
+      final title = find.text('مرحبًا بعودتك');
+      expect(title, findsOneWidget);
+      expect(Directionality.of(tester.element(title)), TextDirection.rtl);
+      final email = tester.widget<EditableText>(
+        find.byType(EditableText).first,
+      );
+      expect(email.textDirection, TextDirection.ltr);
     });
   });
 
