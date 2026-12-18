@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyEmailInstructions =>
-      'This helps us confirm your identity and give you access to more features.';
+      'We’ll email you a 6-digit code to confirm you’re part of E-JUST.';
 
   @override
   String get verified => 'Verified';
@@ -442,25 +442,107 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t save. Check your connection and try again.';
 
   @override
-  String get verifyEmailSentTo => 'We sent a verification link to';
-
-  @override
-  String get verifyEmailCheckInbox =>
-      'Open the link in the email, then come back here. If you can’t find it, check your spam folder.';
-
-  @override
-  String get iVerifiedButton => 'I’ve verified it';
-
-  @override
-  String get resendEmail => 'Resend email';
-
-  @override
-  String get verificationEmailSent => 'Verification email sent.';
-
-  @override
-  String get notVerifiedYet =>
-      'Not verified yet. Open the link in the email first.';
-
-  @override
   String get skipForNow => 'Skip for now';
+
+  @override
+  String get errorInvalidPhone =>
+      'Enter an Egyptian mobile number, like 010 1234 5678';
+
+  @override
+  String errorTooYoung(int age) {
+    return 'You need to be at least $age to use the app';
+  }
+
+  @override
+  String get errorInvalidDateOfBirth => 'Check the date of birth';
+
+  @override
+  String get errorNotUniversityEmail =>
+      'Use your E-JUST email (ending in @ejust.edu.eg)';
+
+  @override
+  String get profileDetailsTitle => 'Complete your profile';
+
+  @override
+  String get profileDetailsInstructions =>
+      'We use these to set up your account. Only you can see them.';
+
+  @override
+  String get dateOfBirthLabel => 'Date of birth';
+
+  @override
+  String ageValue(int age) {
+    return '$age years old';
+  }
+
+  @override
+  String get phoneLabel => 'Mobile number';
+
+  @override
+  String get phoneHint => '010 1234 5678';
+
+  @override
+  String get uniEmailLabel => 'University email';
+
+  @override
+  String get uniEmailHint => 'name@ejust.edu.eg';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get codeSentTo => 'We sent a 6-digit code to';
+
+  @override
+  String get codeLabel => '6-digit code';
+
+  @override
+  String get verifyCodeButton => 'Verify';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeSent => 'Code sent.';
+
+  @override
+  String get changeEmail => 'Use a different email';
+
+  @override
+  String get codeHelp =>
+      'It can take a minute to arrive. Check your spam folder too. The code works for 10 minutes.';
+
+  @override
+  String get uniEmailTaken =>
+      'This email is already verified on another account.';
+
+  @override
+  String wrongCode(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wrong code. $count tries left.',
+      one: 'Wrong code. 1 try left.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get codeExpired => 'This code has expired. Send a new one.';
+
+  @override
+  String get tooManyCodeTries => 'Too many wrong tries. Send a new code.';
+
+  @override
+  String waitBeforeResend(int seconds) {
+    return 'Wait $seconds seconds before sending another code.';
+  }
+
+  @override
+  String get dailyCodeLimit =>
+      'You’ve reached today’s limit. Try again tomorrow.';
+
+  @override
+  String get codesUnavailable =>
+      'Email codes aren’t available yet. You can skip for now.';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../theme/app_colors.dart';
@@ -15,6 +16,8 @@ class AppTextField extends StatefulWidget {
     required this.label,
     required this.controller,
     this.errorText,
+    this.hintText,
+    this.inputFormatters,
     this.keyboardType,
     this.textInputAction = TextInputAction.next,
     this.autofillHints,
@@ -28,6 +31,10 @@ class AppTextField extends StatefulWidget {
   final String label;
   final TextEditingController controller;
   final String? errorText;
+
+  /// Example text shown while the field is empty.
+  final String? hintText;
+  final List<TextInputFormatter>? inputFormatters;
   final TextInputType? keyboardType;
   final TextInputAction textInputAction;
   final Iterable<String>? autofillHints;
@@ -35,7 +42,7 @@ class AppTextField extends StatefulWidget {
   /// Hides the text and adds a show/hide button.
   final bool isPassword;
 
-  /// Lays the text out left-to-right (emails, passwords).
+  /// Lays the text out left-to-right (emails, passwords, phone numbers).
   final bool forceLtr;
   final bool autofocus;
   final ValueChanged<String>? onChanged;
@@ -71,6 +78,7 @@ class _AppTextFieldState extends State<AppTextField> {
         TextField(
           controller: widget.controller,
           keyboardType: widget.keyboardType,
+          inputFormatters: widget.inputFormatters,
           textInputAction: widget.textInputAction,
           autofillHints: widget.autofillHints,
           autofocus: widget.autofocus,
@@ -82,6 +90,9 @@ class _AppTextFieldState extends State<AppTextField> {
           onSubmitted: widget.onSubmitted,
           style: type.body.copyWith(color: AppColors.ink),
           decoration: InputDecoration(
+            hintText: widget.hintText,
+            hintStyle: type.body.copyWith(color: AppColors.muted),
+            hintTextDirection: ltr ? TextDirection.ltr : null,
             filled: true,
             fillColor: AppColors.surface,
             isDense: true,

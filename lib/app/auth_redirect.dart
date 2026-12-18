@@ -27,7 +27,7 @@ String? authRedirect({
   if (profile == null) return onSplash ? null : '/splash';
 
   if (!profile.onboardingComplete) {
-    return onOnboarding ? null : nextOnboardingStep(user, profile);
+    return onOnboarding ? null : nextOnboardingStep(profile);
   }
 
   if (onSplash || onSignedOutPage || onOnboarding) return '/home';
@@ -35,14 +35,18 @@ String? authRedirect({
 }
 
 /// The onboarding page to resume at for someone who hasn't finished it.
-String nextOnboardingStep(AuthUser user, UserProfile profile) {
+///
+/// Order: role → profile details → (students and staff) academic →
+/// university email.
+String nextOnboardingStep(UserProfile profile) {
   final role = profile.role;
-  // Visitors finish on the role page; if saving that failed, they redo it.
-  if (role == null || role == UserRole.visitor) return '/onboarding/role';
+  if (role == null) return '/onboarding/role';
+  // Visitors finish on the details page; if saving that failed, they redo it.
+  if (!profile.hasPersonalDetails || role == UserRole.visitor) {
+    return '/onboarding/profile';
+  }
   if (profile.facultyCode == null || profile.majorCode == null) {
     return '/onboarding/academic';
   }
-  // Google accounts skip the email step: they finish on the academic page.
-  if (user.method == SignInMethod.google) return '/onboarding/academic';
-  return '/onboarding/email';
+  return '/onboarding/uni-email';
 }

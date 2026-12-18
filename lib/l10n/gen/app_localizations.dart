@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifyEmailInstructions.
   ///
   /// In en, this message translates to:
-  /// **'This helps us confirm your identity and give you access to more features.'**
+  /// **'We’ll email you a 6-digit code to confirm you’re part of E-JUST.'**
   String get verifyEmailInstructions;
 
   /// No description provided for @verified.
@@ -854,47 +854,173 @@ abstract class AppLocalizations {
   /// **'Couldn’t save. Check your connection and try again.'**
   String get saveFailed;
 
-  /// No description provided for @verifyEmailSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'We sent a verification link to'**
-  String get verifyEmailSentTo;
-
-  /// No description provided for @verifyEmailCheckInbox.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the link in the email, then come back here. If you can’t find it, check your spam folder.'**
-  String get verifyEmailCheckInbox;
-
-  /// No description provided for @iVerifiedButton.
-  ///
-  /// In en, this message translates to:
-  /// **'I’ve verified it'**
-  String get iVerifiedButton;
-
-  /// No description provided for @resendEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend email'**
-  String get resendEmail;
-
-  /// No description provided for @verificationEmailSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification email sent.'**
-  String get verificationEmailSent;
-
-  /// No description provided for @notVerifiedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not verified yet. Open the link in the email first.'**
-  String get notVerifiedYet;
-
   /// No description provided for @skipForNow.
   ///
   /// In en, this message translates to:
   /// **'Skip for now'**
   String get skipForNow;
+
+  /// No description provided for @errorInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an Egyptian mobile number, like 010 1234 5678'**
+  String get errorInvalidPhone;
+
+  /// No description provided for @errorTooYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to be at least {age} to use the app'**
+  String errorTooYoung(int age);
+
+  /// No description provided for @errorInvalidDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the date of birth'**
+  String get errorInvalidDateOfBirth;
+
+  /// No description provided for @errorNotUniversityEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your E-JUST email (ending in @ejust.edu.eg)'**
+  String get errorNotUniversityEmail;
+
+  /// No description provided for @profileDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileDetailsTitle;
+
+  /// No description provided for @profileDetailsInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'We use these to set up your account. Only you can see them.'**
+  String get profileDetailsInstructions;
+
+  /// No description provided for @dateOfBirthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get dateOfBirthLabel;
+
+  /// No description provided for @ageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years old'**
+  String ageValue(int age);
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'010 1234 5678'**
+  String get phoneHint;
+
+  /// No description provided for @uniEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'University email'**
+  String get uniEmailLabel;
+
+  /// No description provided for @uniEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@ejust.edu.eg'**
+  String get uniEmailHint;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to'**
+  String get codeSentTo;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get codeLabel;
+
+  /// No description provided for @verifyCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyCodeButton;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent.'**
+  String get codeSent;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get changeEmail;
+
+  /// No description provided for @codeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It can take a minute to arrive. Check your spam folder too. The code works for 10 minutes.'**
+  String get codeHelp;
+
+  /// No description provided for @uniEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already verified on another account.'**
+  String get uniEmailTaken;
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Wrong code. 1 try left.} other{Wrong code. {count} tries left.}}'**
+  String wrongCode(int count);
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Send a new one.'**
+  String get codeExpired;
+
+  /// No description provided for @tooManyCodeTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong tries. Send a new code.'**
+  String get tooManyCodeTries;
+
+  /// No description provided for @waitBeforeResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {seconds} seconds before sending another code.'**
+  String waitBeforeResend(int seconds);
+
+  /// No description provided for @dailyCodeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve reached today’s limit. Try again tomorrow.'**
+  String get dailyCodeLimit;
+
+  /// No description provided for @codesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Email codes aren’t available yet. You can skip for now.'**
+  String get codesUnavailable;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/locale_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/widgets/app_chip.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/list_items.dart';
 import '../../core/widgets/navigation_widgets.dart';
@@ -115,6 +116,27 @@ class SettingsScreen extends ConsumerWidget {
                           textDirection: TextDirection.ltr,
                           style: type.caption.copyWith(color: AppColors.muted),
                         ),
+                        // The E-JUST address confirmed with a code.
+                        if (profile.uniEmailVerified &&
+                            profile.uniEmail != null) ...[
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              if (profile.uniEmail != profile.email)
+                                Text(
+                                  profile.uniEmail!,
+                                  textDirection: TextDirection.ltr,
+                                  style: type.caption.copyWith(
+                                    color: AppColors.muted,
+                                  ),
+                                ),
+                              VerifiedChip(label: l10n.verified),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),

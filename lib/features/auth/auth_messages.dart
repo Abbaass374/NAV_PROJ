@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/gen/app_localizations.dart';
+import '../profile/uni_email_repository.dart';
 import 'auth_failure.dart';
 import 'validators.dart';
 
@@ -17,6 +18,19 @@ extension AuthMessages on AppLocalizations {
     AuthFailure.unknown => authUnknown,
   };
 
+  String uniEmailFailureMessage(UniEmailException e) => switch (e.failure) {
+    UniEmailFailure.notUniversityEmail => errorNotUniversityEmail,
+    UniEmailFailure.emailTaken => uniEmailTaken,
+    UniEmailFailure.wrongCode => wrongCode(e.triesLeft ?? 0),
+    UniEmailFailure.noCode || UniEmailFailure.codeExpired => codeExpired,
+    UniEmailFailure.tooManyTries => tooManyCodeTries,
+    UniEmailFailure.tooSoon => waitBeforeResend(e.retryAfterSeconds ?? 30),
+    UniEmailFailure.dailyLimit => dailyCodeLimit,
+    UniEmailFailure.unavailable => codesUnavailable,
+    UniEmailFailure.network => authNetwork,
+    UniEmailFailure.alreadyVerified || UniEmailFailure.unknown => authUnknown,
+  };
+
   String? fieldErrorMessage(FieldError? error) => switch (error) {
     null => null,
     FieldError.required => errorRequired,
@@ -24,6 +38,10 @@ extension AuthMessages on AppLocalizations {
     FieldError.passwordTooShort => errorPasswordTooShort(minPasswordLength),
     FieldError.passwordsDontMatch => errorPasswordsDontMatch,
     FieldError.tooLong => errorTooLong,
+    FieldError.invalidPhone => errorInvalidPhone,
+    FieldError.tooYoung => errorTooYoung(minAge),
+    FieldError.invalidDateOfBirth => errorInvalidDateOfBirth,
+    FieldError.notUniversityEmail => errorNotUniversityEmail,
   };
 }
 

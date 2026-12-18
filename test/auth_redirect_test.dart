@@ -16,6 +16,10 @@ const _googleUser = AuthUser(
 );
 
 const _new = UserProfile(name: 'Mo', email: 'mo@ejust.edu.eg');
+final _withDetails = _new.copyWith(
+  phone: '+201012345678',
+  dateOfBirth: DateTime(2004, 5, 17),
+);
 const _onboarded = UserProfile(
   name: 'Mo',
   email: 'mo@ejust.edu.eg',
@@ -80,44 +84,45 @@ void main() {
       expect(_go('/home', user: _emailUser, profile: _new), '/onboarding/role');
     });
 
-    test('resumes at the academic step once the role is chosen', () {
-      final student = _new.copyWith(role: UserRole.student);
+    test('then the profile details, for every role', () {
+      for (final role in UserRole.values) {
+        expect(
+          _go('/splash', user: _googleUser, profile: _new.copyWith(role: role)),
+          '/onboarding/profile',
+          reason: role.name,
+        );
+      }
+    });
+
+    test('a visitor whose finish did not save redoes the details step', () {
+      final visitor = _withDetails.copyWith(role: UserRole.visitor);
+      expect(
+        _go('/home', user: _emailUser, profile: visitor),
+        '/onboarding/profile',
+      );
+    });
+
+    test('students and staff then pick their faculty and major', () {
+      final student = _withDetails.copyWith(role: UserRole.student);
       expect(
         _go('/splash', user: _emailUser, profile: student),
         '/onboarding/academic',
       );
     });
 
-    test('resumes at the email step for email accounts', () {
-      final ready = _new.copyWith(
+    test('and end at the university email, Google or not', () {
+      final ready = _withDetails.copyWith(
         role: UserRole.staff,
         facultyCode: 'ENG',
         majorCode: 'CS',
       );
-      expect(
-        _go('/splash', user: _emailUser, profile: ready),
-        '/onboarding/email',
-      );
-    });
-
-    test('Google accounts skip the email step', () {
-      final ready = _new.copyWith(
-        role: UserRole.student,
-        facultyCode: 'ENG',
-        majorCode: 'CS',
-      );
-      expect(
-        _go('/splash', user: _googleUser, profile: ready),
-        '/onboarding/academic',
-      );
-    });
-
-    test('a visitor whose finish did not save redoes the role step', () {
-      final visitor = _new.copyWith(role: UserRole.visitor);
-      expect(
-        _go('/home', user: _emailUser, profile: visitor),
-        '/onboarding/role',
-      );
+      for (final user in [_emailUser, _googleUser]) {
+        expect(
+          _go('/splash', user: user, profile: ready),
+          '/onboarding/uni-email',
+          reason: user.method.id,
+        );
+      }
     });
 
     test('may move between onboarding steps', () {
@@ -125,7 +130,10 @@ void main() {
         _go('/onboarding/academic', user: _emailUser, profile: _new),
         isNull,
       );
-      expect(_go('/onboarding/email', user: _emailUser, profile: _new), isNull);
+      expect(
+        _go('/onboarding/uni-email', user: _emailUser, profile: _new),
+        isNull,
+      );
     });
   });
 
@@ -137,6 +145,7 @@ void main() {
         '/sign-in',
         '/sign-up',
         '/onboarding/role',
+        '/onboarding/profile',
       ]) {
         expect(
           _go(path, user: _emailUser, profile: _onboarded),

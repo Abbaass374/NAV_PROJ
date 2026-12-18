@@ -13,6 +13,8 @@ import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/navigation/navigate_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
+import '../features/onboarding/profile_details_screen.dart';
+import '../features/onboarding/uni_email_screen.dart';
 import '../features/place/place_screen.dart';
 import '../features/profile/profile_providers.dart';
 import '../features/qr/qr_entry_screen.dart';
@@ -57,12 +59,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
       GoRoute(path: '/onboarding/role', builder: (_, _) => const RoleScreen()),
       GoRoute(
+        path: '/onboarding/profile',
+        builder: (_, _) => const ProfileDetailsScreen(),
+      ),
+      GoRoute(
         path: '/onboarding/academic',
         builder: (_, _) => const AcademicScreen(),
       ),
       GoRoute(
-        path: '/onboarding/email',
-        builder: (_, _) => const EmailVerificationScreen(),
+        path: '/onboarding/uni-email',
+        builder: (_, _) => const UniEmailScreen(),
       ),
       // 05, 06, 11, 12: the tabs
       StatefulShellRoute.indexedStack(

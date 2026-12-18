@@ -81,7 +81,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get verifyEmailInstructions =>
-      'يساعدنا ذلك على تأكيد هويتك ومنحك ميزات إضافية.';
+      'سنرسل إليك رمزًا من 6 أرقام لتأكيد أنك من E-JUST.';
 
   @override
   String get verified => 'موثّق';
@@ -448,25 +448,98 @@ class AppLocalizationsAr extends AppLocalizations {
   String get saveFailed => 'تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
-  String get verifyEmailSentTo => 'أرسلنا رابط التحقق إلى';
-
-  @override
-  String get verifyEmailCheckInbox =>
-      'افتح الرابط في البريد ثم عُد إلى هنا. إذا لم تجده، فتحقق من مجلد الرسائل غير المرغوب فيها.';
-
-  @override
-  String get iVerifiedButton => 'لقد أكّدت بريدي';
-
-  @override
-  String get resendEmail => 'إعادة إرسال البريد';
-
-  @override
-  String get verificationEmailSent => 'تم إرسال بريد التحقق.';
-
-  @override
-  String get notVerifiedYet =>
-      'لم يتم التحقق بعد. افتح الرابط في البريد أولًا.';
-
-  @override
   String get skipForNow => 'تخطَّ الآن';
+
+  @override
+  String get errorInvalidPhone => 'أدخل رقم موبايل مصريًا، مثل 010 1234 5678';
+
+  @override
+  String errorTooYoung(int age) {
+    return 'يجب ألا يقل عمرك عن $age عامًا لاستخدام التطبيق';
+  }
+
+  @override
+  String get errorInvalidDateOfBirth => 'تحقق من تاريخ الميلاد';
+
+  @override
+  String get errorNotUniversityEmail =>
+      'استخدم بريدك في E-JUST (المنتهي بـ ejust.edu.eg@)';
+
+  @override
+  String get profileDetailsTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String get profileDetailsInstructions =>
+      'نستخدم هذه البيانات لإعداد حسابك، ولا يراها أحد غيرك.';
+
+  @override
+  String get dateOfBirthLabel => 'تاريخ الميلاد';
+
+  @override
+  String ageValue(int age) {
+    return '$age عامًا';
+  }
+
+  @override
+  String get phoneLabel => 'رقم الموبايل';
+
+  @override
+  String get phoneHint => '010 1234 5678';
+
+  @override
+  String get uniEmailLabel => 'البريد الجامعي';
+
+  @override
+  String get uniEmailHint => 'name@ejust.edu.eg';
+
+  @override
+  String get sendCode => 'إرسال الرمز';
+
+  @override
+  String get codeSentTo => 'أرسلنا رمزًا من 6 أرقام إلى';
+
+  @override
+  String get codeLabel => 'الرمز المكوّن من 6 أرقام';
+
+  @override
+  String get verifyCodeButton => 'تحقق';
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get codeSent => 'تم إرسال الرمز.';
+
+  @override
+  String get changeEmail => 'استخدام بريد آخر';
+
+  @override
+  String get codeHelp =>
+      'قد يستغرق وصوله دقيقة. تحقق من مجلد الرسائل غير المرغوب فيها أيضًا. الرمز صالح لمدة 10 دقائق.';
+
+  @override
+  String get uniEmailTaken => 'هذا البريد مؤكَّد بالفعل على حساب آخر.';
+
+  @override
+  String wrongCode(int count) {
+    return 'رمز غير صحيح. المحاولات المتبقية: $count.';
+  }
+
+  @override
+  String get codeExpired => 'انتهت صلاحية الرمز. أرسل رمزًا جديدًا.';
+
+  @override
+  String get tooManyCodeTries => 'محاولات خاطئة كثيرة. أرسل رمزًا جديدًا.';
+
+  @override
+  String waitBeforeResend(int seconds) {
+    return 'انتظر $seconds ثانية قبل إرسال رمز آخر.';
+  }
+
+  @override
+  String get dailyCodeLimit => 'وصلت إلى الحد اليومي. حاول مرة أخرى غدًا.';
+
+  @override
+  String get codesUnavailable =>
+      'رموز البريد غير متاحة بعد. يمكنك التخطي الآن.';
 }
