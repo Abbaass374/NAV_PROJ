@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "472946846462",
+    "project_id": "campus-nav-demo",
+    "storage_bucket": "campus-nav-demo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:472946846462:android:3d20e51a9717d3f5d793af",
+        "android_client_info": {
+          "package_name": "com.campusnav.campus_nav"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "472946846462-h98d5gs90cf2rdfc4vj2ifbrua80at9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHgidqQGz-bAV7cJtOyJXqg1703i99ANs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "472946846462-h98d5gs90cf2rdfc4vj2ifbrua80at9j.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "472946846462-k0gusn1508ddbeotr0bti8or7da24lu3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.campusnav.campusNav"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
