@@ -21,6 +21,8 @@ service cloud.firestore {
     function validProfile(d) {
       return d.keys().hasOnly(['name', 'email', 'provider', 'role',
                                'facultyCode', 'majorCode', 'studyYear',
+                               'phone', 'dateOfBirth',
+                               'uniEmail', 'uniEmailVerified',
                                'locale', 'onboardingComplete', 'createdAt'])
         && d.keys().hasAll(['name', 'email', 'provider', 'locale',
                             'onboardingComplete', 'createdAt'])
@@ -34,7 +36,27 @@ service cloud.firestore {
         && optionalString(d, 'facultyCode')
         && optionalString(d, 'majorCode')
         && (!('studyYear' in d) || d.studyYear == null
-            || (d.studyYear is int && d.studyYear >= 1 && d.studyYear <= 7));
+            || (d.studyYear is int && d.studyYear >= 1 && d.studyYear <= 7))
+        // Egyptian mobile, saved as +201xxxxxxxxx.
+        && (!('phone' in d) || d.phone == null
+            || (d.phone is string
+                && d.phone.matches('^[+]201[0125][0-9]{8}$')))
+        && (!('dateOfBirth' in d) || d.dateOfBirth == null
+            || (d.dateOfBirth is string
+                && d.dateOfBirth.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')));
+    }
+
+    function hasPersonalDetails(d) {
+      return d.get('phone', null) is string
+        && d.get('dateOfBirth', null) is string;
+    }
+
+    // The university email is confirmed by the server (Cloud Functions),
+    // which writes these with admin rights. The app never may.
+    function uniEmailUntouched(before, after) {
+      return after.get('uniEmail', null) == before.get('uniEmail', null)
+        && after.get('uniEmailVerified', null)
+             == before.get('uniEmailVerified', null);
     }
 
     // Finishing onboarding needs a role, plus a faculty and a major for
@@ -53,6 +75,8 @@ service cloud.firestore {
       allow create: if isOwner(uid)
         && validProfile(request.resource.data)
         && request.resource.data.onboardingComplete == false
+        && !('uniEmail' in request.resource.data)
+        && !('uniEmailVerified' in request.resource.data)
         && request.resource.data.createdAt == request.time;
 
       allow update: if isOwner(uid)
@@ -60,13 +84,20 @@ service cloud.firestore {
         && onboardingValid(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.provider == resource.data.provider
+        && uniEmailUntouched(resource.data, request.resource.data)
+        // Finishing onboarding also needs the phone and date of birth.
+        // (Accounts that finished before these were asked keep working.)
+        && (resource.data.onboardingComplete == true
+            || request.resource.data.onboardingComplete == false
+            || hasPersonalDetails(request.resource.data))
         // The role is fixed once onboarding is finished.
         && (resource.data.onboardingComplete == false
             || request.resource.data.get('role', null)
                  == resource.data.get('role', null));
     }
 
-    // Everything else is closed.
+    // Everything else is closed, including uniEmailCodes/* and
+    // uniEmailClaims/*, which only the server uses.
     match /{document=**} {
       allow read, write: if false;
     }

@@ -70,6 +70,28 @@ class ProfileController extends Notifier<UserProfile> {
   Future<void> setName(String name) =>
       _save(state.copyWith(name: name.trim()), {'name': name.trim()});
 
+  /// The "Complete your profile" answers, saved in one write.
+  /// [phone] is already normalized (`+201…`).
+  Future<void> setDetails({
+    required String name,
+    required String phone,
+    required DateTime dateOfBirth,
+  }) {
+    final date = DateTime(
+      dateOfBirth.year,
+      dateOfBirth.month,
+      dateOfBirth.day,
+    );
+    return _save(
+      state.copyWith(name: name.trim(), phone: phone, dateOfBirth: date),
+      {
+        'name': name.trim(),
+        'phone': phone,
+        'dateOfBirth': formatIsoDate(date),
+      },
+    );
+  }
+
   Future<void> setRole(UserRole role) =>
       _save(state.copyWith(role: role), {'role': role.name});
 

@@ -53,7 +53,7 @@ Future<UserProfile> _loaded(ProviderContainer c) async {
 void main() {
   group('UserProfile Firestore mapping', () {
     test('round-trips every field', () {
-      const profile = UserProfile(
+      final profile = UserProfile(
         name: 'Mo',
         email: 'mo@ejust.edu.eg',
         method: SignInMethod.google,
@@ -62,9 +62,22 @@ void main() {
         facultyCode: 'ENG',
         majorCode: 'CS',
         studyYear: 3,
+        phone: '+201012345678',
+        dateOfBirth: DateTime(2004, 5, 17),
+        uniEmail: 'mo@ejust.edu.eg',
+        uniEmailVerified: true,
         onboardingComplete: true,
       );
       expect(UserProfile.fromFirestore(profile.toFirestore()), profile);
+      expect(profile.toFirestore()['dateOfBirth'], '2004-05-17');
+    });
+
+    test('dates are stored as YYYY-MM-DD and bad ones are ignored', () {
+      expect(formatIsoDate(DateTime(987, 1, 2)), '0987-01-02');
+      expect(parseIsoDate('2004-05-17'), DateTime(2004, 5, 17));
+      expect(parseIsoDate('2001-02-30'), isNull);
+      expect(parseIsoDate('17/05/2004'), isNull);
+      expect(parseIsoDate(null), isNull);
     });
 
     test('unset answers are left out, not written as null', () {
@@ -130,6 +143,32 @@ void main() {
       expect(uid, 'u1');
       expect(fields, {'facultyCode': 'SCI', 'majorCode': null});
       expect(profiles.profileOf('u1')!.majorCode, isNull);
+    });
+
+    test('profile details are saved in one write', () async {
+      final profiles = FakeProfileRepository({
+        'u1': const UserProfile(name: 'Mo', email: 'mo@ejust.edu.eg'),
+      });
+      final c = await _container(profiles: profiles);
+      await _loaded(c);
+      final sub = c.listen(profileProvider, (_, _) {});
+      addTearDown(sub.close);
+
+      await c
+          .read(profileProvider.notifier)
+          .setDetails(
+            name: '  Mohamed Ahmed ',
+            phone: '+201012345678',
+            dateOfBirth: DateTime(2004, 5, 17, 13, 45),
+          );
+      expect(profiles.updates.last.$2, {
+        'name': 'Mohamed Ahmed',
+        'phone': '+201012345678',
+        'dateOfBirth': '2004-05-17',
+      });
+      final saved = profiles.profileOf('u1')!;
+      expect(saved.hasPersonalDetails, isTrue);
+      expect(saved.dateOfBirth, DateTime(2004, 5, 17));
     });
 
     test('completing onboarding is saved', () async {

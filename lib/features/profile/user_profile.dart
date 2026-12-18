@@ -16,6 +16,10 @@ class UserProfile {
     this.facultyCode,
     this.majorCode,
     this.studyYear,
+    this.phone,
+    this.dateOfBirth,
+    this.uniEmail,
+    this.uniEmailVerified = false,
     this.onboardingComplete = false,
   });
 
@@ -32,7 +36,22 @@ class UserProfile {
   final String? facultyCode;
   final String? majorCode;
   final int? studyYear;
+
+  /// Egyptian mobile, `+201xxxxxxxxx`.
+  final String? phone;
+
+  /// A calendar date (no time); stored as `YYYY-MM-DD`.
+  final DateTime? dateOfBirth;
+
+  /// The E-JUST address confirmed with an emailed code. Written only by the
+  /// server (Cloud Functions), never by the app.
+  final String? uniEmail;
+  final bool uniEmailVerified;
   final bool onboardingComplete;
+
+  /// Name, phone and date of birth are all filled in.
+  bool get hasPersonalDetails =>
+      name.trim().isNotEmpty && phone != null && dateOfBirth != null;
 
   String get initials => name
       .split(' ')
@@ -49,6 +68,8 @@ class UserProfile {
     String? majorCode,
     bool clearMajor = false,
     int? studyYear,
+    String? phone,
+    DateTime? dateOfBirth,
     bool? onboardingComplete,
   }) => UserProfile(
     name: name ?? this.name,
@@ -59,6 +80,10 @@ class UserProfile {
     facultyCode: facultyCode ?? this.facultyCode,
     majorCode: clearMajor ? null : (majorCode ?? this.majorCode),
     studyYear: studyYear ?? this.studyYear,
+    phone: phone ?? this.phone,
+    dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+    uniEmail: uniEmail,
+    uniEmailVerified: uniEmailVerified,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
   );
 
@@ -73,8 +98,17 @@ class UserProfile {
     'facultyCode': ?facultyCode,
     'majorCode': ?majorCode,
     'studyYear': ?studyYear,
+    'phone': ?phone,
+    'dateOfBirth': ?_dateOfBirthText,
+    'uniEmail': ?uniEmail,
+    if (uniEmailVerified) 'uniEmailVerified': true,
     'onboardingComplete': onboardingComplete,
   };
+
+  String? get _dateOfBirthText {
+    final d = dateOfBirth;
+    return d == null ? null : formatIsoDate(d);
+  }
 
   factory UserProfile.fromFirestore(Map<String, Object?> data) => UserProfile(
     name: data['name'] as String? ?? '',
@@ -85,6 +119,10 @@ class UserProfile {
     facultyCode: data['facultyCode'] as String?,
     majorCode: data['majorCode'] as String?,
     studyYear: (data['studyYear'] as num?)?.toInt(),
+    phone: data['phone'] as String?,
+    dateOfBirth: parseIsoDate(data['dateOfBirth'] as String?),
+    uniEmail: data['uniEmail'] as String?,
+    uniEmailVerified: data['uniEmailVerified'] as bool? ?? false,
     onboardingComplete: data['onboardingComplete'] as bool? ?? false,
   );
 
@@ -99,6 +137,10 @@ class UserProfile {
       other.facultyCode == facultyCode &&
       other.majorCode == majorCode &&
       other.studyYear == studyYear &&
+      other.phone == phone &&
+      other.dateOfBirth == dateOfBirth &&
+      other.uniEmail == uniEmail &&
+      other.uniEmailVerified == uniEmailVerified &&
       other.onboardingComplete == onboardingComplete;
 
   @override
@@ -111,6 +153,31 @@ class UserProfile {
     facultyCode,
     majorCode,
     studyYear,
+    phone,
+    dateOfBirth,
+    uniEmail,
+    uniEmailVerified,
     onboardingComplete,
   );
+}
+
+/// `YYYY-MM-DD` for a calendar date.
+String formatIsoDate(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';
+
+/// Reads `YYYY-MM-DD` as a local calendar date, or null if it isn't one.
+DateTime? parseIsoDate(String? text) {
+  final m = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(text ?? '');
+  if (m == null) return null;
+  final (y, mo, d) = (
+    int.parse(m[1]!),
+    int.parse(m[2]!),
+    int.parse(m[3]!),
+  );
+  final date = DateTime(y, mo, d);
+  // Rejects dates like 2001-02-30, which DateTime would roll over.
+  if (date.year != y || date.month != mo || date.day != d) return null;
+  return date;
 }

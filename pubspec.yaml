@@ -42,13 +42,15 @@ dependencies:
     sdk: flutter
   flutter_svg: ^2.6.0
   google_fonts: ^8.2.1
-  # Pinned to the 4.x line: firebase_core 5.x ships Firebase iOS SDK 13,
-  # which can't build alongside google_sign_in_ios 6.3 (GoogleSignIn 9) on
-  # Flutter 3.44 (gtm-session-fetcher 4+ vs 3.x). google_sign_in_ios 6.4
-  # fixes it but needs Flutter 3.47+; move up together then.
+  # Pinned to the 4.x line (auth, firestore and functions 6.x): firebase_core
+  # 5.x ships Firebase iOS SDK 13, which can't build alongside
+  # google_sign_in_ios 6.3 (GoogleSignIn 9) on Flutter 3.44
+  # (gtm-session-fetcher 4+ vs 3.x). google_sign_in_ios 6.4 fixes it but
+  # needs Flutter 3.47+; move up together then.
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.0
   cloud_firestore: ^6.0.0
+  cloud_functions: ^6.0.0
   google_sign_in: ^7.2.0
 
 dev_dependencies:

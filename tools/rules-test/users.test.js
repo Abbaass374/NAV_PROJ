@@ -38,6 +38,9 @@ const newProfile = (user, extra = {}) => ({
   ...extra,
 });
 
+// The "Complete your profile" answers, needed to finish onboarding.
+const details = { phone: '+201012345678', dateOfBirth: '2004-05-17' };
+
 // Writes a profile directly, bypassing the rules, as the starting state.
 async function seed(user, data = {}) {
   await env.withSecurityRulesDisabled(async (ctx) => {
@@ -162,7 +165,7 @@ describe('onboarding', () => {
   });
 
   test('a visitor can finish without a faculty', async () => {
-    await seed(alice, { role: 'visitor' });
+    await seed(alice, { role: 'visitor', ...details });
     await assertSucceeds(
       updateDoc(doc(dbAs(alice), 'users', alice.uid), {
         onboardingComplete: true,
@@ -171,7 +174,7 @@ describe('onboarding', () => {
   });
 
   test('a student cannot finish without a faculty and major', async () => {
-    await seed(alice, { role: 'student', facultyCode: 'ENG' });
+    await seed(alice, { role: 'student', facultyCode: 'ENG', ...details });
     await assertFails(
       updateDoc(doc(dbAs(alice), 'users', alice.uid), {
         onboardingComplete: true,
@@ -180,7 +183,12 @@ describe('onboarding', () => {
   });
 
   test('a student with faculty and major can finish', async () => {
-    await seed(alice, { role: 'student', facultyCode: 'ENG', majorCode: 'CS' });
+    await seed(alice, {
+      role: 'student',
+      facultyCode: 'ENG',
+      majorCode: 'CS',
+      ...details,
+    });
     await assertSucceeds(
       updateDoc(doc(dbAs(alice), 'users', alice.uid), {
         onboardingComplete: true,
@@ -238,6 +246,94 @@ describe('onboarding', () => {
     const ref = doc(dbAs(alice), 'users', alice.uid);
     await assertFails(updateDoc(ref, { studyYear: 0 }));
     await assertFails(updateDoc(ref, { studyYear: 9 }));
+  });
+});
+
+describe('profile details', () => {
+  test('phone and date of birth can be saved together', async () => {
+    await seed(alice, { role: 'student' });
+    await assertSucceeds(
+      updateDoc(doc(dbAs(alice), 'users', alice.uid), {
+        name: 'Alice A.',
+        ...details,
+      }),
+    );
+  });
+
+  test('the phone must be an Egyptian mobile in +201… form', async () => {
+    await seed(alice);
+    const ref = doc(dbAs(alice), 'users', alice.uid);
+    await assertFails(updateDoc(ref, { phone: '01012345678' }));
+    await assertFails(updateDoc(ref, { phone: '+201312345678' }));
+    await assertFails(updateDoc(ref, { phone: '+2010123456789' }));
+    await assertFails(updateDoc(ref, { phone: 1012345678 }));
+  });
+
+  test('the date of birth must be YYYY-MM-DD', async () => {
+    await seed(alice);
+    const ref = doc(dbAs(alice), 'users', alice.uid);
+    await assertFails(updateDoc(ref, { dateOfBirth: '17/05/2004' }));
+    await assertFails(
+      updateDoc(ref, { dateOfBirth: Timestamp.fromMillis(0) }),
+    );
+  });
+
+  test('a visitor cannot finish without phone and date of birth', async () => {
+    await seed(alice, { role: 'visitor', phone: details.phone });
+    await assertFails(
+      updateDoc(doc(dbAs(alice), 'users', alice.uid), {
+        onboardingComplete: true,
+      }),
+    );
+  });
+
+  test('accounts onboarded before the details existed still work', async () => {
+    await seed(alice, { role: 'visitor', onboardingComplete: true });
+    await assertSucceeds(
+      updateDoc(doc(dbAs(alice), 'users', alice.uid), { locale: 'ar' }),
+    );
+  });
+});
+
+describe('university email', () => {
+  test('the app cannot mark its own university email verified', async () => {
+    await seed(alice, { role: 'student' });
+    const ref = doc(dbAs(alice), 'users', alice.uid);
+    await assertFails(updateDoc(ref, { uniEmailVerified: true }));
+    await assertFails(updateDoc(ref, { uniEmail: 'alice@ejust.edu.eg' }));
+  });
+
+  test('a new profile cannot arrive already verified', async () => {
+    await assertFails(
+      setDoc(
+        doc(dbAs(alice), 'users', alice.uid),
+        newProfile(alice, {
+          uniEmail: 'alice@ejust.edu.eg',
+          uniEmailVerified: true,
+        }),
+      ),
+    );
+  });
+
+  test('the server-set fields survive the app\'s other edits', async () => {
+    await seed(alice, {
+      role: 'visitor',
+      onboardingComplete: true,
+      uniEmail: 'alice@ejust.edu.eg',
+      uniEmailVerified: true,
+    });
+    const ref = doc(dbAs(alice), 'users', alice.uid);
+    await assertSucceeds(updateDoc(ref, { locale: 'ar' }));
+    await assertFails(updateDoc(ref, { uniEmailVerified: false }));
+  });
+
+  test('code and claim documents are closed to the app', async () => {
+    const db = dbAs(alice);
+    await assertFails(getDoc(doc(db, 'uniEmailCodes', alice.uid)));
+    await assertFails(
+      setDoc(doc(db, 'uniEmailCodes', alice.uid), { codeHash: 'x' }),
+    );
+    await assertFails(getDoc(doc(db, 'uniEmailClaims', 'alice@ejust.edu.eg')));
   });
 });
 
