@@ -1,0 +1,131 @@
+{
+  "@@locale": "en",
+  "appTitle": "Campus Nav",
+  "welcomeTagline": "Find your way around campus",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+
+  "roleQuestion": "What best describes you?",
+  "roleInstructions": "Choose your role to get started with a personalized experience.",
+  "roleStudent": "Student",
+  "roleStudentDescription": "Access courses, buildings, and campus services.",
+  "roleStaff": "Staff",
+  "roleStaffDescription": "Find offices, meetings, and resources.",
+  "roleVisitor": "Visitor",
+  "roleVisitorDescription": "Explore the campus and key locations.",
+
+  "academicTitle": "Tell us about your studies",
+  "faculty": "Faculty",
+  "major": "Major",
+  "studyYear": "Study Year",
+  "selectPlaceholder": "Select",
+  "studyYearValue": "{year, select, 1{1st Year} 2{2nd Year} 3{3rd Year} other{{year}th Year}}",
+  "@studyYearValue": {
+    "placeholders": {"year": {"type": "String"}}
+  },
+  "continueButton": "Continue",
+
+  "verifyEmailTitle": "Verify your university email",
+  "verifyEmailInstructions": "This helps us confirm your identity and give you access to more features.",
+  "verified": "Verified",
+  "useAnotherEmail": "Use another email",
+  "comingSoon": "Coming in a later version",
+
+  "tabHome": "Home",
+  "tabSearch": "Search",
+  "tabHistory": "History",
+  "tabProfile": "Profile",
+
+  "searchHint": "Where do you want to go?",
+  "scanQr": "Scan a QR code",
+  "categoryAcademic": "Academic",
+  "categoryLabs": "Labs",
+  "categoryServices": "Services",
+  "categoryFood": "Food",
+  "categoryLibrary": "Library",
+  "recentVisits": "Recent visits",
+  "noRecentVisits": "Places you visit will show up here.",
+
+  "filterAll": "All",
+  "filterBuildings": "Buildings",
+  "filterRooms": "Rooms",
+  "filterServices": "Services",
+  "filterLabs": "Labs",
+  "noResults": "No places match “{query}”",
+  "@noResults": {
+    "placeholders": {"query": {"type": "String"}}
+  },
+
+  "overview": "Overview",
+  "entrances": "Entrances",
+  "hours": "Hours",
+  "chooseEntrance": "Choose an entrance",
+  "recommended": "Recommended",
+  "navigate": "Navigate",
+  "about": "About",
+  "location": "Location",
+  "inBuilding": "{floor} · {building}",
+  "@inBuilding": {
+    "placeholders": {"floor": {"type": "String"}, "building": {"type": "String"}}
+  },
+  "openBuilding": "Open building",
+
+  "routeEta": "{duration} · ETA {time}",
+  "@routeEta": {
+    "placeholders": {"duration": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "arrivedTitle": "You’ve arrived!",
+  "recenter": "Recenter",
+  "endRoute": "End route",
+
+  "scanTitle": "Scan the QR code\nat the entrance",
+  "scanDemoHint": "Demo: tap the frame to simulate a scan",
+  "flash": "Flash",
+  "qrEntryTitle": "Opening building…",
+
+  "directory": "Directory",
+  "details": "Details",
+  "indoorMapSoon": "Indoor map coming soon",
+  "placesOnFloor": "Places on this floor",
+
+  "visitHistory": "Visit History",
+  "clearAll": "Clear all",
+  "clearAllTitle": "Clear all visits?",
+  "clearAllBody": "This removes your whole visit history.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "visitDeleted": "Visit removed",
+  "undo": "Undo",
+  "noVisits": "No visits yet",
+  "noVisitsBody": "Scan the QR code at a building entrance to record a visit.",
+  "verifiedVisit": "Verified visit",
+
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "daysAgo": "{count, plural, =1{Yesterday} other{{countText} days ago}}",
+  "@daysAgo": {
+    "placeholders": {"count": {"type": "int"}, "countText": {"type": "String"}}
+  },
+  "weeksAgo": "{count, plural, =1{1 week ago} other{{countText} weeks ago}}",
+  "@weeksAgo": {
+    "placeholders": {"count": {"type": "int"}, "countText": {"type": "String"}}
+  },
+  "minutes": "{count, plural, =1{1 min} other{{countText} min}}",
+  "@minutes": {
+    "placeholders": {"count": {"type": "int"}, "countText": {"type": "String"}}
+  },
+  "kilometres": "{value} km",
+  "@kilometres": {
+    "placeholders": {"value": {"type": "String"}}
+  },
+
+  "language": "Language",
+  "english": "English",
+  "arabic": "العربية",
+  "notifications": "Notifications",
+  "accountSecurity": "Account & Security",
+  "helpSupport": "Help & Support",
+  "aboutApp": "About Campus Nav",
+  "logOut": "Log Out",
+  "back": "Back"
+}

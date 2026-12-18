@@ -1,0 +1,146 @@
+import 'package:campus_nav/app/app.dart';
+import 'package:campus_nav/app/locale_provider.dart';
+import 'package:campus_nav/core/theme/app_typography.dart';
+import 'package:campus_nav/core/widgets/navigation_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<void> pumpApp(WidgetTester tester, {String? savedLocale}) async {
+  // Phone-sized surface, like the 390 × 844 Figma frames.
+  tester.view.physicalSize = const Size(390, 844) * 3;
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+
+  SharedPreferences.setMockInitialValues(
+    savedLocale == null ? {} : {'locale': savedLocale},
+  );
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const CampusNavApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.text(text).first);
+  await tester.tap(find.text(text).first);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  // google_fonts would try to download fonts during tests.
+  setUpAll(() => AppTypography.useGoogleFonts = false);
+
+  testWidgets('opens on the welcome screen in English, left-to-right', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedLocale: 'en');
+    expect(find.text('Campus Nav'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('Continue with Google'))),
+      TextDirection.ltr,
+    );
+  });
+
+  testWidgets('Arabic renders right-to-left', (tester) async {
+    await pumpApp(tester, savedLocale: 'ar');
+    final button = find.text('المتابعة باستخدام Google');
+    expect(button, findsOneWidget);
+    expect(Directionality.of(tester.element(button)), TextDirection.rtl);
+  });
+
+  testWidgets('welcome → role → academic → email → home tabs', (tester) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    expect(find.text('What best describes you?'), findsOneWidget);
+    await tapText(tester, 'Student');
+    expect(find.text('Tell us about your studies'), findsOneWidget);
+    await tapText(tester, 'Continue');
+    expect(find.text('Verify your university email'), findsOneWidget);
+    await tapText(tester, 'Continue');
+    expect(find.byType(AppTabBar), findsOneWidget);
+    expect(find.text('Recent visits'), findsOneWidget);
+  });
+
+  testWidgets('visitors skip the academic and email steps', (tester) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    await tapText(tester, 'Visitor');
+    expect(find.byType(AppTabBar), findsOneWidget);
+  });
+
+  testWidgets('Arabic search finds the Main Library', (tester) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    await tapText(tester, 'Visitor');
+    await tapText(tester, 'Search');
+    await tester.enterText(find.byType(TextField), 'مكتبه');
+    await tester.pumpAndSettle();
+    expect(find.text('Main Library'), findsWidgets);
+    expect(find.text('Science Building'), findsNothing);
+  });
+
+  testWidgets('place → navigate → arrive → scan records a verified visit', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    await tapText(tester, 'Visitor');
+    await tapText(tester, 'Search');
+    await tapText(tester, 'Cafeteria');
+    expect(find.text('Choose an entrance'), findsOneWidget);
+    await tapText(tester, 'Navigate');
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('You’ve arrived!'));
+    // The scanner's sweep line repeats forever, so pump fixed frames.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Scan the QR code\nat the entrance'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Scan a QR code'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(find.text('Directory'), findsOneWidget);
+    expect(find.text('✓ Verified'), findsOneWidget);
+  });
+
+  testWidgets('history: swipe deletes a visit, clear all empties it', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    await tapText(tester, 'Visitor');
+    await tapText(tester, 'History');
+    expect(find.text('Student Services'), findsOneWidget);
+    await tester.drag(find.text('Student Services'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Student Services'), findsNothing);
+    expect(find.text('Visit removed'), findsOneWidget);
+
+    await tapText(tester, 'Clear all');
+    await tapText(tester, 'Delete');
+    expect(find.text('No visits yet'), findsOneWidget);
+  });
+
+  testWidgets('switching language in Profile flips the app to Arabic', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedLocale: 'en');
+    await tapText(tester, 'Continue with Google');
+    await tapText(tester, 'Visitor');
+    await tapText(tester, 'Profile');
+    await tapText(tester, 'Language');
+    await tapText(tester, 'العربية');
+    final title = find.text('الزيارات الأخيرة');
+    await tapText(tester, 'الرئيسية');
+    expect(title, findsOneWidget);
+    expect(Directionality.of(tester.element(title)), TextDirection.rtl);
+  });
+}
