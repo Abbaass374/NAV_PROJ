@@ -10,7 +10,7 @@ Firebase project: `campus-nav-demo`. App IDs: Android `com.campusnav.campus_nav`
 | 0 Git | ✅ done |
 | 1 Firebase connected | ✅ done (apps registered, config files, iOS URL scheme, iOS 15). **Firebase packages pinned to the 4.x / 6.x line** (`firebase_core` 4.15, `firebase_auth` 6.7, `cloud_firestore` 6.10): the 5.x / 7.x line ships Firebase iOS SDK 13, which can't be built next to `google_sign_in_ios` 6.3 on Flutter 3.44 (they need different `gtm-session-fetcher` majors). `google_sign_in_ios` 6.4 fixes that but needs Flutter 3.47+. |
 | 2 Android toolchain | 🧑 waiting: Android Studio not installed on this Mac |
-| 3 Firestore rules | ✍️ rules and tests written; tests not run (need Java); **not deployed** (waiting for the team's OK) |
+| 3 Firestore rules | ✅ **deployed** 2026-12-18 and checked live with a throwaway account (own profile create/read/onboard allowed; other users' data, onboarding without a role, role change after onboarding and other collections refused; account deleted after). Emulator tests written, not run yet (need Java). |
 | 4–14 App code | ✅ done, each with tests |
 | 15 Widget tests on fakes | ✅ done (covered while building 8–14) |
 | 16 Real phones | 🧑 waiting |
