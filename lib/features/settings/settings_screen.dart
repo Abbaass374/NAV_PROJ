@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../app/locale_provider.dart';
 import '../../core/theme/app_colors.dart';
@@ -10,6 +9,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/list_items.dart';
 import '../../core/widgets/navigation_widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../auth/auth_repository.dart';
+import '../campus/campus_providers.dart';
 import '../profile/profile_providers.dart';
 
 /// 12 · Settings & Profile
@@ -143,8 +144,13 @@ class SettingsScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(10),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                // Firebase sign-out is added with the auth repository.
-                onTap: () => context.go('/welcome'),
+                // The router sends the person to Welcome once signed out.
+                onTap: () async {
+                  await ref.read(authRepositoryProvider).signOut();
+                  // Visits are kept in memory for now; don't show them to
+                  // the next person who signs in on this phone.
+                  ref.invalidate(visitsProvider);
+                },
                 child: SizedBox(
                   height: 55,
                   child: Center(

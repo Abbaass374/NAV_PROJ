@@ -438,6 +438,39 @@ void main() {
     expect(find.text('No visits yet'), findsOneWidget);
   });
 
+  testWidgets('Profile shows the real account and Log Out signs out', (
+    tester,
+  ) async {
+    final auth = FakeAuthRepository(signedInAs: visitorUser);
+    await pumpApp(
+      tester,
+      savedLocale: 'en',
+      auth: auth,
+      profiles: {visitorUser.uid: visitorProfile},
+    );
+    await tapText(tester, 'Profile');
+    expect(find.text('Vee Visitor'), findsOneWidget);
+    expect(find.text('visitor@gmail.com'), findsOneWidget);
+    expect(find.text('VV'), findsOneWidget);
+    await tapText(tester, 'Log Out');
+    expect(auth.calls, ['signOut']);
+    expect(find.text('Continue with Google'), findsOneWidget);
+  });
+
+  testWidgets('the chosen language is saved with the profile', (tester) async {
+    final profiles = FakeProfileRepository({visitorUser.uid: visitorProfile});
+    await pumpApp(
+      tester,
+      savedLocale: 'en',
+      signedInAs: visitorUser,
+      profileRepository: profiles,
+    );
+    await tapText(tester, 'Profile');
+    await tapText(tester, 'Language');
+    await tapText(tester, 'العربية');
+    expect(profiles.profileOf(visitorUser.uid)!.locale, 'ar');
+  });
+
   testWidgets('switching language in Profile flips the app to Arabic', (
     tester,
   ) async {
