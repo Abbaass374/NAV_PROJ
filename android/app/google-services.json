@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "340670240752",
+    "project_id": "ejust-campus-nav",
+    "storage_bucket": "ejust-campus-nav.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340670240752:android:9489e300e030244d072f35",
+        "android_client_info": {
+          "package_name": "com.campusnav.campus_nav"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcUaDjKaP4g-Z9gL_oomnaiBPF5jQMueM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
