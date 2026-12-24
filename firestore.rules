@@ -96,6 +96,12 @@ service cloud.firestore {
                  == resource.data.get('role', null));
     }
 
+    // Public campus map pins — anyone can read, only editable in the Firebase Console
+    match /campus_locations/{buildingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Everything else is closed, including uniEmailCodes/* and
     // uniEmailClaims/*, which only the server uses.
     match /{document=**} {
